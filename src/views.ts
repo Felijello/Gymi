@@ -24,17 +24,18 @@ export const icon = (name: Icon) =>
 export const arrow = icon('arrow');
 
 export function page(title: string, body: string, options: {
-  section?: string; csrf?: string; wide?: boolean; print?: boolean; focus?: boolean
+  section?: string; csrf?: string; wide?: boolean; print?: boolean; focus?: boolean; schoolMap?: boolean
 } = {}) {
-  const tabs = [
+  const tabs = config.schoolMap ? [['/admin/raumplan', 'Raumbelegung'], ['/', 'Schulkarte']] : [
     ['/admin', 'Übersicht'], ['/admin/startpunkte', 'Startpunkte'], ['/admin/ziele', 'Ziele'],
     ['/admin/routen', 'Routen'], ['/admin/fotos', 'Fotos'], ['/admin/druck', 'QR-Schilder'],
   ];
   return `<!doctype html><html lang="de-AT"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
   <title>${h(title)} · Gym ND Navi</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/app.css"><script defer src="/assets/app.js"></script></head>
-  <body${options.print ? ' class="print-view"' : options.wide ? ' class="admin-view"' : ''}>
+  <link rel="stylesheet" href="/assets/app.css"><script defer src="/assets/app.js"></script>
+  ${options.schoolMap ? '<link rel="stylesheet" href="/assets/school-map.css"><script defer src="/assets/school-map.js"></script>' : ''}</head>
+  <body${options.schoolMap ? ' class="school-page"' : options.print ? ' class="print-view"' : options.wide ? ' class="admin-view"' : ''}>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
   <header class="site-header"><div class="frame"><a class="brand" href="/">
     <span class="brand-icon">${icon('sign')}</span><span>Gym ND <strong>Navi</strong></span></a>
@@ -44,9 +45,9 @@ export function page(title: string, body: string, options: {
   ${options.csrf ? `<nav class="admin-nav" aria-label="Pflegebereich"><div class="frame">${tabs.map(([url, name]) =>
     `<a href="${url}"${options.section === url ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</div></nav>` : ''}
   ${config.demo && !options.print ? `<div class="mode-strip"><div class="frame">${icon('info')}<span><strong>Demo</strong> · Fiktive Orte und Wege</span></div></div>` : ''}
-  <main id="inhalt" class="frame${options.wide ? ' wide' : ''}" tabindex="-1"${options.focus ? ' data-focus-heading' : ''}>${body}</main>
+  <main id="inhalt" class="frame${options.schoolMap ? ' school-main' : options.wide ? ' wide' : ''}" tabindex="-1"${options.focus ? ' data-focus-heading' : ''}>${body}</main>
   <footer class="site-footer"><div class="frame"><span>Gym ND Navi <span class="footer-divider">/</span> Gymnasium Neusiedl am See</span>
-  <a href="/">Startpunkte</a></div></footer></body></html>`;
+  <a href="/">${config.schoolMap ? 'Schulkarte' : 'Startpunkte'}</a></div></footer></body></html>`;
 }
 
 export function link(url: string, label: string, kind = 'secondary', after = '') {

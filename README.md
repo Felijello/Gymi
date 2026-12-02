@@ -15,6 +15,17 @@ APP_MODE=demo APP_INSECURE_LOCAL=1 npm start
 
 Die Demo läuft auf [http://localhost:3000](http://localhost:3000). Für Formulare diese Hostadresse verwenden. Im lokalen HTTP-Betrieb zeigen QR-Codes auf die konfigurierte HTTPS-Adresse. Für einen QR-Test mit HTTPS den Browser-Testlauf oder einen HTTPS-Reverse-Proxy verwenden.
 
+## Schulkarte und Raumbelegung
+
+`APP_MODE=school APP_SCHOOL_MAP=1` schaltet die gezeichnete Schulkarte ein. Die App startet bei „Eingang“. Räume, Klassen und feste Orte sind als Start oder Ziel suchbar. Ein QR-Link unter `/s/<feste-ort-id>` setzt den Startpunkt. „Weiter“ schaltet die Anweisung und den Kartenausschnitt um. Die App erfasst keinen Live-Standort.
+
+Die Karte ist anhand der fotografierten Stockwerkspläne vereinfacht nachgezeichnet. Vor dem Schuleinsatz die Treppenverbindungen, Türpositionen und den Bereich 5A bei der Bibliothek vor Ort bestätigen. Die Maße im SVG sind Zeichnungskoordinaten. Der eingezeichnete Aufzug ist ein Orientierungspunkt. Die Routen über beide Stockwerke verwenden Treppen.
+
+Unter `/admin/raumplan` lädt das Schulteam ein Foto pro Stockwerk hoch. Die Vorschau zeigt erkannte Einträge und lässt Korrekturen zu. Erst „Raumbelegung veröffentlichen“ übernimmt die Klassenlabels und das Schuljahr in SQLite. Die Wege und die QR-Adressen beziehen sich auf feste Orte. Aktuelle Klassen können auch direkt in der Tabelle eingetragen werden. Der Bibliotheksbereich hat auf der Fotovorlage keine lesbare Raumnummer und ist in der Tabelle als eigener Eintrag verfügbar.
+
+- Für lokale Erkennung `APP_PLAN_TESSERACT=/usr/bin/tesseract` setzen und das englische Sprachpaket installieren. `deploy/Dockerfile.oracle-test` bringt beides bereits mit. Die Analyse läuft auf dem eigenen Server.
+- Optional `APP_PLAN_GEMINI_MODEL=gemini-3.5-flash-lite` und `GEMINI_API_KEY` serverseitig setzen. Im Formular erscheint Google Gemini als zusätzlicher Anbieter. Erst bei Auswahl und bestätigter Übermittlung sendet der Server beide Fotos an Google. Modellverfügbarkeit und kostenloses Kontingent stehen in der [Gemini-Preisliste](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite).
+
 ## Pflegebereich
 
 ```sh

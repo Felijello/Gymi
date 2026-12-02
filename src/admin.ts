@@ -9,6 +9,7 @@ import { startIsPublic, startUrl } from './public.js';
 import { csrf, errorFor, described, input, submit, type Errors } from './admin-fields.js';
 import { adminPage, missing, placeRouter, session } from './admin-places.js';
 import { matrix, routeRouter } from './admin-routes.js';
+import { schoolAdmin } from './school-admin.js';
 import { arrow, h, heading, icon, link, notice, page } from './views.js';
 
 export const adminRouter = Router();
@@ -50,6 +51,7 @@ adminRouter.use((req, res, next) => {
 });
 
 const library = '/admin/fotos';
+if (config.schoolMap) adminRouter.use(schoolAdmin);
 function photoLibrary(res: Response, label = '', errors: Errors = {}, status = 200) {
   const values = images();
   const uses = new Map(all<{ photo_id: string; count: number }>(`SELECT photo_id, COUNT(DISTINCT route_id) AS count FROM steps GROUP BY photo_id`)
@@ -155,6 +157,7 @@ adminRouter.post('/abmelden', (req, res) => {
   res.redirect(303, '/admin/anmelden');
 });
 adminRouter.get('/', (_req, res) => {
+  if (config.schoolMap) return res.redirect(303, '/admin/raumplan');
   const shortcuts = [
     ['/admin/startpunkte', 'Startpunkte', starts().filter(start => start.active).length, 'pin'],
     ['/admin/ziele', 'Ziele', destinations().filter(target => target.active).length, 'door'],

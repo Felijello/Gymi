@@ -3,6 +3,7 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import { config } from './config.js';
 import { adminRouter, checkHealth } from './admin.js';
 import { publicRouter } from './public.js';
+import { schoolRouter } from './school-map.js';
 import { heading, link, page } from './views.js';
 
 const app = express();
@@ -32,6 +33,7 @@ if (!config.readOnlyDemo) {
   if (config.insecureLocal) app.get('/_gesund', checkHealth);
   app.use('/admin', adminRouter);
 }
+if (config.schoolMap) app.use(schoolRouter);
 app.use(publicRouter);
 app.use((_req, res) => res.status(404).send(page('Seite nicht gefunden',
   heading('Dieser Link ist nicht verfügbar', 'Wähle deinen Startpunkt aus der Liste.') + link('/', 'Zu den Startpunkten', 'primary'))));

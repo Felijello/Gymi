@@ -28,6 +28,7 @@ export const config = {
     !['localhost', '127.0.0.1', '[::1]'].includes(canonical.hostname),
   demo: mode === 'demo',
   readOnlyDemo,
+  schoolMap: mode === 'school' && process.env.APP_SCHOOL_MAP === '1',
   mode,
   bind,
   port,
