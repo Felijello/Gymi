@@ -1,0 +1,33 @@
+[Unit]
+Description=Gym ND Navi
+After=network.target
+
+[Service]
+Type=simple
+User=gym-navi
+Group=gym-navi
+WorkingDirectory=/opt/gym-nd-navi/current
+EnvironmentFile=/etc/gym-nd-navi.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/env node --disable-warning=ExperimentalWarning dist/server.js
+StateDirectory=gym-nd-navi
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+TasksMax=64
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=multi-user.target

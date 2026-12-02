@@ -1,0 +1,28 @@
+# Betrieb auf OCI
+
+## VM und HTTPS
+
+Per bekanntem SSH-Alias oder bestätigtem Host verbinden. Den Hostschlüssel über die OCI-Konsole bzw. von der zuständigen Administration auf einem unabhängigen Kanal bestätigen. `BatchMode=yes` und `StrictHostKeyChecking=yes` verwenden. Den vorhandenen SSH-Agent oder vorbereitete Schlüsseldateien nutzen.
+
+Vor Änderungen `/etc/os-release`, `uname -m`, `df -h`, `free -h`, `ss -lntup` und die aktiven systemd-Dienste prüfen. Bei Caddy, nginx oder Apache die wirksame Konfiguration, verfügbare HTTPS-Hostnamen und Ports prüfen. OCI-NSG, Security Lists sowie Host-Firewall getrennt kontrollieren. Für die App nur HTTP und HTTPS am vorhandenen Proxy freigeben. SSH bleibt auf den bestehenden autorisierten Zugang begrenzt. Bestehende Regeln und Verbindungen während der Änderung erhalten.
+
+Node.js 24 für die VM-Architektur (aarch64 oder x86-64) aus einer geprüften Quelle verwenden. Das native Sharp-Paket beim `npm ci` auf der Zielarchitektur installieren. Eine einfache systemd-Installation verwendet einen Systembenutzer `gym-navi` ohne Shell, root-eigene Releases und beschreibbaren Zustand unter `/var/lib/gym-nd-navi`.
+
+## Release und Inbetriebnahme
+
+1. Geprüfte Quellen, Lockfile, Migrationen und Konfiguration in ein neues Release unter `/opt/gym-nd-navi/releases/<release-id>` übertragen. In diesem Verzeichnis `npm ci`, `npm run build` und `npm prune --omit=dev` ausführen. Die Release-ID und die Prüfsumme des Build-Artefakts protokollieren. Releases für den Dienst nur lesbar machen.
+2. `deploy/gym-nd-navi.env.example` nach `/etc/gym-nd-navi.env` kopieren. Bestätigte Domain, freien internen Port und zum Modus passenden Datenordner setzen. App-Zustand mit Modus 0700 und Eigentümer `gym-navi` anlegen. Für den zunächst fiktiven Betrieb `APP_MODE=demo`, für einen getrennten Schulbestand `APP_MODE=school` wählen. `APP_FINAL_ORIGIN=0` bis zur Freigabe.
+3. `deploy/gym-nd-navi.service` in `/etc/systemd/system` installieren. Bei einem anderen systemweiten Node-Pfad `ExecStart` anpassen. `current` atomar auf das neue Release zeigen lassen. `systemctl daemon-reload` und `systemctl enable --now gym-nd-navi` ausführen. Das Journal ist über `journalctl -u gym-nd-navi` einzusehen. Das Dienstlimit begrenzt Logspitzen. Vorhandene Journald-Aufbewahrung prüfen und bei Bedarf mit der bestehenden Betriebsregel für Größe und Dauer abstimmen.
+4. Für persönliche Konten als `gym-navi` im Release-Verzeichnis die Werte `APP_MODE`, `APP_DATA_DIR` und `APP_ORIGIN` aus der Dienstkonfiguration in die CLI-Umgebung übernehmen. `npm run admin -- set <konto>` interaktiv ausführen. Nur im Demo-Modus bei einem leeren Demo-Bestand `npm run seed:demo` ausführen.
+5. FQDN im genehmigten DNS auf die VM setzen und die Route im vorhandenen Reverse Proxy eintragen. Im Repository liegen Beispiele für Caddy und nginx. Proxy-Konfiguration vor Reload validieren. HTTP-Weiterleitung und gültiges Zertifikat prüfen. Bis dahin kann ein interner Loopback-Demo-Dienst per autorisiertem SSH-Tunnel getestet werden. Für Pflegeformulare über HTTP in einem rein lokalen Tunnel die Loopback-Entwicklungskonfiguration verwenden und den Dienst vor dem regulären HTTPS-Betrieb wieder auf sichere Cookies umstellen.
+6. Extern mit Zertifikatsprüfung Startseite, einen bestätigten QR-Link, einen vollständigen Weg und sein Foto prüfen. Anonymen Aufruf von Pflegebereich und privaten Dateien verifizieren. Den Dienst neu starten und SQLite- sowie Fotopersistenz erneut testen. Bestätigen, dass das HSTS-Profil der Domain passt und nur der Proxy öffentlich lauscht.
+
+Für einen absehbar privaten Testzugang bleibt der endgültige QR-Druck ausgeschaltet. Der hier eingerichtete Cloud-Vorschau-Link dient der persönlichen Demo. Er ist ein anderer Dienst als die gewünschte Oracle-VM.
+
+## Backup, Restore und Rollback
+
+`npm run backup -- /sicherungsordner/<neuer-zeitstempel>` erstellt eine konsistente SQLite-Kopie und kopiert die unveränderlichen Fotos aus deren Referenzen. Sitzungen und Anmeldelimits werden aus der Kopie entfernt. Die Datenbankintegrität sowie alle Bildreferenzen werden geprüft. Der Elternordner muss bereits existieren und dem Backup-Konto Schreibzugriff geben. Backup mit den gleichen Umgebungswerten wie beim Dienst ausführen. Die Kopie enthält Passwort-Hashes und freigegebene wie interne Bilder. Sie gehört auf einen verschlüsselten, zugriffsbeschränkten Speicher. Nach dem ersten Restore-Test den Aufruf als geplanten Job mit dokumentiertem Speicherlimit und Aufbewahrungszeitraum in die VM-Sicherung aufnehmen.
+
+- **Restore testen.** In einen separaten Datenordner mit Modus 0700 kopieren, passenden Eigentümer setzen und die Wiederherstellung mit demselben App-Modus auf einem freien Loopback-Port starten. Die Demo bzw. einen bekannten Bestand öffnen, Route und Foto prüfen, neu starten und wieder prüfen. Der aktive Datenordner bleibt während des Tests unangetastet.
+- **Update.** Vor Migration eine Sicherung erstellen und prüfen. Neuen Build in eigenem Release-Verzeichnis aufbauen. Für das Umschalten den alten Dienst stoppen, `current` austauschen und den Dienst starten. Migrationen laufen beim Start transaktional. Die externe Prüfung aus Schritt 6 durchführen.
+- **Rollback.** Bei fehlgeschlagener Prüfung neuen Dienst stoppen und `current` auf das letzte geprüfte Release zurücksetzen. Bei nicht kompatibler Migration den alten Datenordner vollständig durch eine Kopie der geprüften Sicherung ersetzen. Den fehlgeschlagenen Stand getrennt sichern. Nach dem Restore weder alte `-wal`- noch `-shm`-Dateien in den neuen Ordner übernehmen. Anschließend Dienst und externe Navigation erneut prüfen.

@@ -1,0 +1,16 @@
+.env*
+.agents/
+.aws/
+.codex/
+.playwright/
+.vercel-seed-*/
+.webkitlibs/
+data/
+docs/
+library-files/
+node_modules/
+playwright-report/
+scratch/
+shared/
+test-results/
+tests/

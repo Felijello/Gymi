@@ -1,0 +1,40 @@
+{
+  "name": "gym-nd-navi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src tests public",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.js",
+    "admin": "node --disable-warning=ExperimentalWarning dist/cli.js",
+    "seed:demo": "node --disable-warning=ExperimentalWarning dist/seed.js",
+    "test": "playwright test",
+    "backup": "node --disable-warning=ExperimentalWarning dist/backup.js",
+    "build:vercel": "npm run build && node deploy/build-vercel.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.4",
+    "@types/qrcode": "^1.5.6",
+    "eslint": "^10.16.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

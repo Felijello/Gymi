@@ -1,0 +1,48 @@
+import { resolve } from 'node:path';
+import express, { type Request, type Response, type NextFunction } from 'express';
+import { config } from './config.js';
+import { adminRouter, checkHealth } from './admin.js';
+import { publicRouter } from './public.js';
+import { heading, link, page } from './views.js';
+
+const app = express();
+app.disable('x-powered-by');
+app.disable('etag');
+app.use((_req, res, next) => {
+  res.set({
+    'Cache-Control': 'private, no-store',
+    'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    'Referrer-Policy': 'same-origin',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'X-Robots-Tag': 'noindex, nofollow',
+  });
+  next();
+});
+app.use((req, res, next) => {
+  if (req.originalUrl.length > 2048) return res.status(414).end();
+  const methods = config.readOnlyDemo ? ['GET', 'HEAD'] : ['GET', 'HEAD', 'POST'];
+  if (!methods.includes(req.method)) return res.set('Allow', methods.join(', ')).status(405).end();
+  next();
+});
+app.use('/assets', express.static(resolve('public'), { index: false, redirect: false, dotfiles: 'deny', maxAge: 0 }));
+if (!config.readOnlyDemo) {
+  if (config.insecureLocal) app.get('/_gesund', checkHealth);
+  app.use('/admin', adminRouter);
+}
+app.use(publicRouter);
+app.use((_req, res) => res.status(404).send(page('Seite nicht gefunden',
+  heading('Dieser Link ist nicht verfügbar', 'Wähle deinen Startpunkt aus der Liste.') + link('/', 'Zu den Startpunkten', 'primary'))));
+
+app.use((error: { status?: number; code?: string; name?: string }, req: Request, res: Response, next: NextFunction) => {
+  if (res.headersSent) return next(error);
+  const status = error.status && [400, 403, 404, 413, 415].includes(error.status) ? error.status : 500;
+  if (status === 500) console.error({ kind: 'request_error', method: req.method, name: error.name, code: error.code });
+  if (req.path.startsWith('/bild/') || req.path.startsWith('/admin/bild/')) return res.status(status).end();
+  const title = status === 413 ? 'Die Anfrage ist zu groß' : 'Die Seite konnte nicht geladen werden';
+  res.status(status).send(page(title, heading(title, 'Versuch es noch einmal oder öffne die Startseite.') + link('/', 'Zur Startseite', 'primary')));
+});
+
+export default app;

@@ -1,0 +1,8 @@
+# In vorhandene Caddy-Konfiguration aufnehmen, DNS vor Aktivierung prüfen.
+navi.example.org {
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 9MB
+	}
+	reverse_proxy 127.0.0.1:39130
+}
