@@ -86,3 +86,16 @@ test('Eingangs-QR stellt das Ziel vorne an und lässt den Start änderbar', asyn
   await button.click();
   await expect(page).toHaveURL(/[?&]von=Aula&nach=Sekretariat/);
 });
+
+test('5E uses the right-hand corner room and the route ends at its corridor edge', async ({ page }) => {
+  await page.goto('/?von=eingang&nach=5E');
+  await expect(page.getByRole('region', { name: 'Routenkarte' })).toBeVisible();
+  const next = page.locator('[data-guide-next]');
+  for (let n = 0; n < 20 && await next.isVisible(); n++) await next.click();
+  await expect(page.getByRole('heading', { name: 'Ziel erreicht' })).toBeVisible();
+  const floor = page.locator('[data-plan-floor="og"]');
+  await expect(floor.locator('.plan-target')).toContainText('5E');
+  await expect(floor.locator('.plan-target rect')).toHaveAttribute('x', '732');
+  await expect(floor.locator('.plan-target rect')).toHaveAttribute('y', '453');
+  await expect(floor.locator('.plan-destination')).toHaveAttribute('transform', 'translate(731 476)');
+});
