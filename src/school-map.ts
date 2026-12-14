@@ -124,7 +124,7 @@ function showSchoolMap(req: Request, res: Response) {
   if (payload.teachers.length) res.setHeader("Cache-Control", "private, no-store");
   res.status(problem ? 422 : 200).send(page('Schulkarte', `
     <div class="school-head${hasRoute ? ' school-head-route' : ' school-head-home'}">
-      <div><p>Gymnasium Neusiedl am See</p><h1>Schulkarte</h1></div>
+      <div><h1>Schulkarte</h1></div>
       ${year ? `<span class="school-year">Schuljahr ${h(year)}</span>` : ''}
     </div>
     <div class="school-layout${hasRoute ? ' has-route' : ' school-home'}" data-school="${h(JSON.stringify(payload))}">
