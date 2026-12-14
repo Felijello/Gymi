@@ -11,15 +11,16 @@ nicht die Anwesenheitszeit, und öffnet direkt die verfügbare Route.
 `elternsprechtag-2026-12-21.json` in `APP_DATA_DIR`.
 
 **Vor dem Einsatz:** Sonderräume und die tatsächlichen Türen vor Ort prüfen.
-Für eine öffentliche Installation erst nach Schulfreigabe die Liste in das
-private Server-Datenverzeichnis legen und bewusst `APP_PARENT_EVENING=1` setzen.
-Die Liste gehört weder nach `public/` noch ins Repository. Das Verzeichnis im Navi
-und der Einstieg blenden sich ab 20:00 Uhr Wiener Zeit automatisch aus.
+Für den Termin am 21.12.2026 ist die [freigegebene Raumliste](../event-data/elternsprechtag-2026-12-21.json)
+im Repository verfügbar. Die Installation lädt sie aus dem privaten
+Server-Datenverzeichnis; der [Hosting-Leitfaden](eigene-domain.md) erklärt
+den Import und die beiden erforderlichen Schalter. Das Verzeichnis im Navi
+und die Namenssuche blenden sich ab 20:00 Uhr Wiener Zeit automatisch aus.
 Bei kurzfristigen Änderungen die Veranstaltungsdatei atomar austauschen.
 Schlüssel für die Raumzuordnung sind Trakt, Stockwerk und Bezeichnung aus dem
 Eventplan. Unbekannte Zuordnungen zeigen nur die offizielle Raumangabe.
 
 Das Format ist ein JSON-Array mit name, tract (1 bis 6), floor (eg oder
 og) und room. [Diese Beispieldatei](elternsprechtag.beispiel.json) enthält
-nur fiktive Namen. Die echte Liste wird zur Laufzeit außerhalb des Repositories
-bereitgestellt und enthält keine Anwesenheitszeiten.
+nur fiktive Namen und kann als Vorlage für weitere Veranstaltungen dienen.
+Neue Listen nur mit entsprechender Freigabe veröffentlichen.

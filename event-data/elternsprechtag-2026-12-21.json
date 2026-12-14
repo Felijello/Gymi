@@ -1,0 +1,626 @@
+[
+  {
+    "name": "Sandra Allacher",
+    "tract": 1,
+    "floor": "og",
+    "room": "3A"
+  },
+  {
+    "name": "Isa Ammerer",
+    "tract": 5,
+    "floor": "og",
+    "room": "1F"
+  },
+  {
+    "name": "Christian Bauer",
+    "tract": 3,
+    "floor": "eg",
+    "room": "8C Nachmittagsbetr."
+  },
+  {
+    "name": "Michael Baumer",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Tanja Bayer-Felzmann",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Direktion"
+  },
+  {
+    "name": "Cornelia Beck",
+    "tract": 5,
+    "floor": "og",
+    "room": "5A"
+  },
+  {
+    "name": "Tobias Benkovits",
+    "tract": 1,
+    "floor": "og",
+    "room": "3C"
+  },
+  {
+    "name": "Silvia Bock",
+    "tract": 4,
+    "floor": "eg",
+    "room": "8D"
+  },
+  {
+    "name": "Herbert Brettl",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Katharina Bucsis",
+    "tract": 2,
+    "floor": "eg",
+    "room": "5D"
+  },
+  {
+    "name": "Denise Csida",
+    "tract": 4,
+    "floor": "eg",
+    "room": "8B"
+  },
+  {
+    "name": "Ergin Cakmak",
+    "tract": 1,
+    "floor": "og",
+    "room": "3E"
+  },
+  {
+    "name": "Manuela Csizmadia",
+    "tract": 5,
+    "floor": "eg",
+    "room": "6AC"
+  },
+  {
+    "name": "Stefanie Denk",
+    "tract": 5,
+    "floor": "og",
+    "room": "2B"
+  },
+  {
+    "name": "Bettina Dikovich",
+    "tract": 2,
+    "floor": "og",
+    "room": "4C"
+  },
+  {
+    "name": "Fabian Dinhof",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Sportlehrer 1"
+  },
+  {
+    "name": "Christine Egger",
+    "tract": 1,
+    "floor": "og",
+    "room": "Silent Room"
+  },
+  {
+    "name": "Elisabeth Enthammer",
+    "tract": 2,
+    "floor": "eg",
+    "room": "7B"
+  },
+  {
+    "name": "Angelika Felix",
+    "tract": 1,
+    "floor": "og",
+    "room": "3B"
+  },
+  {
+    "name": "Brigitte Fohringer",
+    "tract": 1,
+    "floor": "og",
+    "room": "4D"
+  },
+  {
+    "name": "Angela Geritzer",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Garderobe Mädchen 1"
+  },
+  {
+    "name": "Gerhard Gmasz",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Sportlehrer 1"
+  },
+  {
+    "name": "Esra Gojakovich",
+    "tract": 5,
+    "floor": "og",
+    "room": "1E"
+  },
+  {
+    "name": "Judith Gottfried",
+    "tract": 5,
+    "floor": "og",
+    "room": "1B"
+  },
+  {
+    "name": "Katrin Göltl",
+    "tract": 2,
+    "floor": "og",
+    "room": "4F"
+  },
+  {
+    "name": "Harald Graf",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Musiksaal"
+  },
+  {
+    "name": "Lukas Gspan",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Ulrike Haas",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Schulärztin"
+  },
+  {
+    "name": "Thomas Haider",
+    "tract": 2,
+    "floor": "eg",
+    "room": "8E"
+  },
+  {
+    "name": "Elisabeth Hanzlik",
+    "tract": 5,
+    "floor": "eg",
+    "room": "Coaching Room"
+  },
+  {
+    "name": "Claudia Hautzinger-Kaschmitter",
+    "tract": 1,
+    "floor": "og",
+    "room": "2C"
+  },
+  {
+    "name": "Tobias Hermeling",
+    "tract": 1,
+    "floor": "og",
+    "room": "Bildner.-Sammlung"
+  },
+  {
+    "name": "Petra Herzog",
+    "tract": 1,
+    "floor": "og",
+    "room": "Biologie-Sammlung"
+  },
+  {
+    "name": "Claudia Holler",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Musik-Sammlung"
+  },
+  {
+    "name": "Andrea Horvath",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Administration"
+  },
+  {
+    "name": "Ulrike Huber",
+    "tract": 4,
+    "floor": "og",
+    "room": "7CD"
+  },
+  {
+    "name": "Elisa Hupfer",
+    "tract": 1,
+    "floor": "eg",
+    "room": "2H"
+  },
+  {
+    "name": "Leonie Hupfer",
+    "tract": 2,
+    "floor": "og",
+    "room": "Serverraum"
+  },
+  {
+    "name": "Sara Huszar",
+    "tract": 2,
+    "floor": "og",
+    "room": "4B"
+  },
+  {
+    "name": "Ana Iankova-Lager",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Philipp Ilming",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Chemie-Sammlung"
+  },
+  {
+    "name": "Nina Jaksch",
+    "tract": 1,
+    "floor": "eg",
+    "room": "2F"
+  },
+  {
+    "name": "Bernhard Kaintz",
+    "tract": 2,
+    "floor": "og",
+    "room": "Serverraum"
+  },
+  {
+    "name": "Jakob Kancz",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Ausweichraum"
+  },
+  {
+    "name": "Günther Kleidosty",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Lukas Kolb",
+    "tract": 1,
+    "floor": "og",
+    "room": "Physiksaal"
+  },
+  {
+    "name": "Margit Kolby-Pollreiss",
+    "tract": 2,
+    "floor": "eg",
+    "room": "7A"
+  },
+  {
+    "name": "Sophie Kugler",
+    "tract": 5,
+    "floor": "og",
+    "room": "1F"
+  },
+  {
+    "name": "Stefanie Kugler",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Musiksaal"
+  },
+  {
+    "name": "Maria Kundinger",
+    "tract": 2,
+    "floor": "og",
+    "room": "5C"
+  },
+  {
+    "name": "Martin Kuzmich",
+    "tract": 1,
+    "floor": "eg",
+    "room": "4G"
+  },
+  {
+    "name": "Elisabeth Ladich",
+    "tract": 2,
+    "floor": "eg",
+    "room": "5B"
+  },
+  {
+    "name": "Markus Lang",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Garderobe Knaben 1"
+  },
+  {
+    "name": "Katharina Le",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Karin Leiner",
+    "tract": 4,
+    "floor": "eg",
+    "room": "8B"
+  },
+  {
+    "name": "Felicitas Madl",
+    "tract": 1,
+    "floor": "og",
+    "room": "2E"
+  },
+  {
+    "name": "Judit Makkos-Kaldi",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Lisa Mauersics",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Sportlehrerinnen 1"
+  },
+  {
+    "name": "Maria Maurovits",
+    "tract": 1,
+    "floor": "og",
+    "room": "Biologiesaal"
+  },
+  {
+    "name": "Astrid Meixner-Schellander",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Martin Miletich",
+    "tract": 1,
+    "floor": "og",
+    "room": "3G"
+  },
+  {
+    "name": "Tobias Mörk",
+    "tract": 4,
+    "floor": "og",
+    "room": "5E"
+  },
+  {
+    "name": "Maria Müller",
+    "tract": 5,
+    "floor": "og",
+    "room": "1C"
+  },
+  {
+    "name": "Lisa Pallitsch-Korlath",
+    "tract": 2,
+    "floor": "og",
+    "room": "3F"
+  },
+  {
+    "name": "Therese Pap",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Sportlehrerinnen 2"
+  },
+  {
+    "name": "Michaela Pavek",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Figen Perz",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Barbara Piger",
+    "tract": 2,
+    "floor": "og",
+    "room": "5C"
+  },
+  {
+    "name": "Ines Pinter",
+    "tract": 1,
+    "floor": "og",
+    "room": "4D"
+  },
+  {
+    "name": "Cornelia Pokorny",
+    "tract": 5,
+    "floor": "og",
+    "room": "1G"
+  },
+  {
+    "name": "Michael Pokorny",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Sportlehrer 2"
+  },
+  {
+    "name": "Patrick Posch",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Sprechzimmer"
+  },
+  {
+    "name": "Cornelia Postl-Stranz",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Monika Quintus",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Michaela Rabel-Knöbl",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Stefan Richter",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Chemie-Sammlung"
+  },
+  {
+    "name": "Kerstin Ruisz",
+    "tract": 1,
+    "floor": "eg",
+    "room": "4A"
+  },
+  {
+    "name": "Gerda Schermann",
+    "tract": 3,
+    "floor": "eg",
+    "room": "6B Speisesaal"
+  },
+  {
+    "name": "Judith Schmidt",
+    "tract": 5,
+    "floor": "eg",
+    "room": "8A"
+  },
+  {
+    "name": "Sabine Schramke",
+    "tract": 5,
+    "floor": "og",
+    "room": "5A"
+  },
+  {
+    "name": "Benjamin Schuler",
+    "tract": 5,
+    "floor": "og",
+    "room": "Bibliothek"
+  },
+  {
+    "name": "Karin Steiner",
+    "tract": 1,
+    "floor": "og",
+    "room": "Biologiesaal"
+  },
+  {
+    "name": "Verena Steiner",
+    "tract": 2,
+    "floor": "eg",
+    "room": "6D"
+  },
+  {
+    "name": "Georg Stockinger",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Edis Tabakovic",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Garderobe Knaben 1"
+  },
+  {
+    "name": "Sandra Thaller",
+    "tract": 5,
+    "floor": "og",
+    "room": "1D"
+  },
+  {
+    "name": "Franz Tillhof",
+    "tract": 1,
+    "floor": "og",
+    "room": "Physik-Sammlung"
+  },
+  {
+    "name": "Elisabeth Tillhof-Pennauer",
+    "tract": 3,
+    "floor": "eg",
+    "room": "8C Nachmittagsbetr."
+  },
+  {
+    "name": "Jürgen Tschida",
+    "tract": 1,
+    "floor": "og",
+    "room": "3D"
+  },
+  {
+    "name": "Magdalena Tschida",
+    "tract": 1,
+    "floor": "eg",
+    "room": "2G"
+  },
+  {
+    "name": "Marina-Anna Valenta",
+    "tract": 1,
+    "floor": "og",
+    "room": "Biologie-Sammlung"
+  },
+  {
+    "name": "Theresa Wagner",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Garderobe Mädchen 2"
+  },
+  {
+    "name": "Christina Waldsich",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Chemie-Sammlung"
+  },
+  {
+    "name": "Lukas Wallner",
+    "tract": 1,
+    "floor": "og",
+    "room": "2D"
+  },
+  {
+    "name": "Daria Weinhandl",
+    "tract": 1,
+    "floor": "eg",
+    "room": "2H"
+  },
+  {
+    "name": "Marie-Christine Weiss",
+    "tract": 5,
+    "floor": "og",
+    "room": "1A"
+  },
+  {
+    "name": "Maximilian Weiss",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Chemiesaal"
+  },
+  {
+    "name": "Christian Weisz",
+    "tract": 5,
+    "floor": "eg",
+    "room": "Techn. Werken Sammlung"
+  },
+  {
+    "name": "Ingrid Wenhardt",
+    "tract": 5,
+    "floor": "og",
+    "room": "2A"
+  },
+  {
+    "name": "Andreas Wenth",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  },
+  {
+    "name": "Verena Wieger-Wolf",
+    "tract": 2,
+    "floor": "og",
+    "room": "4E"
+  },
+  {
+    "name": "Maximilian Wodicka",
+    "tract": 6,
+    "floor": "eg",
+    "room": "Garderobe Mädchen 1"
+  },
+  {
+    "name": "Franz Wohlfart",
+    "tract": 1,
+    "floor": "og",
+    "room": "Physik-Sammlung"
+  },
+  {
+    "name": "Viktoria Wohlfart-Höglinger",
+    "tract": 1,
+    "floor": "og",
+    "room": "Bildner.-Sammlung"
+  }
+]
