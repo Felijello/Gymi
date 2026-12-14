@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:https';
 import { request } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -45,7 +45,20 @@ export default async function setup() {
       '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost',
       '-keyout', join(temp, 'key.pem'), '-out', join(temp, 'cert.pem')], { stdio: 'pipe' });
     await launch(env);
-    await launch({ ...env, APP_MODE: 'school', APP_SCHOOL_MAP: '1', APP_DATA_DIR: join(temp, 'school'),
+    const schoolData = join(temp, 'school');
+    mkdirSync(schoolData, { recursive: true });
+    const testClock = join(temp, 'school-clock.cjs');
+    writeFileSync(testClock, "const now = Date.now.bind(Date); const start = now(); Date.now = () => Date.parse('2026-12-14T09:00:00Z') + now() - start;");
+    // Use only fictional entries in the published tests.
+    writeFileSync(join(schoolData, 'elternsprechtag-2026-12-21.json'), JSON.stringify([
+      { name: 'Ada Müller', tract: 2, floor: 'og', room: '5C' },
+      { name: 'Lina Test', tract: 6, floor: 'eg', room: 'Vorratsraum' },
+      { name: 'Leo Probe', tract: 1, floor: 'eg', room: 'Konferenzzimmer' },
+      { name: 'Eva Müller', tract: 2, floor: 'eg', room: '5D' },
+      { name: 'Ada Muster', tract: 1, floor: 'eg', room: '4A' },
+    ]));
+    await launch({ ...env, APP_MODE: 'school', APP_SCHOOL_MAP: '1', APP_DATA_DIR: schoolData,
+      NODE_OPTIONS: '--require="' + testClock.replaceAll(String.fromCharCode(92), '/') + '"',
       APP_ORIGIN: 'https://localhost:39316', APP_INSECURE_LOCAL: '1', PORT: '39316' });
     proxy = createServer({ key: readFileSync(join(temp, 'key.pem')), cert: readFileSync(join(temp, 'cert.pem')) }, (req, res) => {
       const upstream = request({ hostname: '127.0.0.1', port: 39315, path: req.url, method: req.method, headers: req.headers }, response => {

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Mara Beispiel",
+    "tract": 2,
+    "floor": "eg",
+    "room": "6D"
+  },
+  {
+    "name": "Nico Muster",
+    "tract": 1,
+    "floor": "eg",
+    "room": "Konferenzzimmer"
+  }
+]

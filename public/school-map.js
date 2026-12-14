@@ -211,7 +211,53 @@ if (layout) {
     return [text, text.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')]
       .map(term => term.normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ''));
   }
-  const options = data.options.map(option => ({ ...option, tokens: [...option.aliases, option.label].flatMap(searchTokens) }));
+  function wordRank(word, token) {
+    if (!word) return Infinity;
+    if (word === token) return 0;
+    if (token.startsWith(word)) return 1;
+    if (token.includes(word)) return 2;
+    if (word.length < 5 || Math.abs(word.length - token.length) > 1) return Infinity;
+    let i = 0, j = 0, edits = 0;
+    while (i < word.length && j < token.length) {
+      if (word[i] === token[j]) { i++; j++; continue; }
+      if (++edits > 1) return Infinity;
+      if (word.length >= token.length) i++;
+      if (token.length >= word.length) j++;
+    }
+    return edits + word.length - i + token.length - j <= 1 ? 3 : Infinity;
+  }
+  const tokenize = option => ({ ...option, tokens: [...option.aliases, option.label].flatMap(searchTokens) });
+  const options = data.options.map(tokenize);
+  const teachers = (data.teachers ?? []).map(tokenize);
+  const form = layout.querySelector('.school-form');
+  const teacherResult = layout.querySelector('[data-teacher-result]');
+  let pickedTeacher;
+  function showTeacher(option) {
+    if (!teacherResult) return;
+    pickedTeacher = option?.teacher ? option : undefined;
+    teacherResult.hidden = !pickedTeacher;
+    teacherResult.textContent = pickedTeacher ? pickedTeacher.info +
+      (pickedTeacher.target ? '' : ' · Für diesen Raum bitte der Beschilderung folgen.') : '';
+  }
+  function openTeacher(teacher) {
+    showTeacher(teacher);
+    if (!teacher.target) return;
+    const url = new window.URL('/', location.origin);
+    url.searchParams.set('von', layout.querySelector('#von').value);
+    url.searchParams.set('nach', teacher.target);
+    url.searchParams.set('anlass', 'elternsprechtag');
+    window.location.assign(url.href);
+  }
+  form.addEventListener('submit', event => {
+    const input = layout.querySelector('#nach');
+    if (!input || !teachers.length) return;
+    const terms = searchTokens(input.value).filter(Boolean);
+    const exact = teachers.filter(option => searchTokens(option.label).some(token => terms.includes(token)));
+    const teacher = pickedTeacher?.label === input.value ? pickedTeacher : exact.length === 1 ? exact[0] : undefined;
+    if (!teacher) return;
+    event.preventDefault();
+    openTeacher(teacher);
+  });
   const submit = layout.querySelector('.school-form button[type="submit"]');
   submit.addEventListener('pointerdown', event => {
     if (document.activeElement?.matches('.school-input input')) event.preventDefault();
@@ -234,6 +280,8 @@ if (layout) {
     function choose(option) {
       input.value = option.label;
       close();
+      if (id === 'nach' && option.teacher) openTeacher(option);
+      else if (id === 'nach') showTeacher();
     }
     function render() {
       const terms = searchTokens(input.value).filter(Boolean);
@@ -242,8 +290,17 @@ if (layout) {
         : option.tokens.some(token => terms.some(term => token.startsWith(term))) ? 1 : 2;
       const byGrade = grade ? options.filter(option => option.tokens.some(token => token[0] === grade && /^[1-8][a-z]$/.test(token)))
         .sort((a, b) => a.label.localeCompare(b.label, 'de-AT')) : [];
-      items = byGrade.length ? byGrade : (terms.length ? options.filter(option => option.tokens.some(token => terms.some(term => token.includes(term))))
-        .sort((a, b) => rank(a) - rank(b)) : options).slice(0, 7);
+      const nameParts = input.value.match(/[\p{L}\p{M}]+/gu)?.map(searchTokens) ?? [];
+      const matchingTeachers = id === 'nach' && nameParts.length && !/\d/u.test(input.value)
+        ? teachers.map(option => ({ option, rank: nameParts.reduce((sum, part) => sum +
+          Math.min(...option.tokens.flatMap(token => part.map(word => wordRank(word, token)))), 0) }))
+          .filter(match => Number.isFinite(match.rank)).sort((a, b) => a.rank - b.rank ||
+            a.option.label.localeCompare(b.option.label, 'de-AT')).map(match => match.option)
+        : [];
+      const matchingRooms = options.filter(option => option.tokens.some(token => terms.some(term => token.includes(term))))
+        .sort((a, b) => rank(a) - rank(b));
+      items = byGrade.length ? byGrade : !terms.length ? options.slice(0, 7)
+        : [...matchingTeachers, ...matchingRooms.slice(0, 7)];
       list.replaceChildren(...items.map((option, index) => {
         const row = document.createElement('button');
         row.type = 'button';
@@ -268,7 +325,10 @@ if (layout) {
       list.hidden = items.length === 0;
       input.setAttribute('aria-expanded', String(!list.hidden));
     }
-    input.addEventListener('input', render);
+    input.addEventListener('input', () => {
+      if (id === 'nach') showTeacher();
+      render();
+    });
     input.addEventListener('focus', render);
     input.addEventListener('click', () => { if (list.hidden) render(); });
     // Touch browsers can blur the input before dispatching the option's click.
@@ -300,11 +360,12 @@ if (layout) {
     });
   }
   const swap = layout.querySelector('[data-swap]');
-  swap.hidden = false;
-  swap.addEventListener('click', () => {
+  if (swap) swap.hidden = false;
+  swap?.addEventListener('click', () => {
     const start = layout.querySelector('#von');
     const end = layout.querySelector('#nach');
     if (!end.value.trim()) return end.focus();
+    showTeacher();
     [start.value, end.value] = [end.value, start.value];
   });
 }

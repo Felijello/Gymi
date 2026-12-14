@@ -2,6 +2,10 @@
 
 QR-Wegweiser für das Gymnasium Neusiedl am See. KRAF ist der interne Projektname.
 
+## Auf eigener Domain hosten
+
+[Docker-Schnellstart mit HTTPS und Anleitung zur Datenübergabe](docs/eigene-domain.md).
+
 ## Lokal starten
 
 Voraussetzungen sind Node.js 24 und npm. Der Server rendert HTML. SQLite und die WebP-Fotos liegen gemeinsam im Datenordner.
