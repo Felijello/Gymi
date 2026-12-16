@@ -21,6 +21,33 @@ const roomPoints = (room: Room): Point[] => room.box ?
 const roomBox = ([x, y, width, height]: NonNullable<Room['box']>) =>
   `x="${x + 1}" y="${y + 1}" width="${width - 2}" height="${height - 2}" rx="3"`;
 
+
+const sportDraftRooms = [
+  ['T1', [893,441,21,32]],
+  ['T2', [893,473,21,49]],
+  ['T3', [893,522,21,37]],
+  ['T4', [893,559,21,25]],
+  ['T5', [893,584,21,54]],
+  ['T6', [902,638,130,38]],
+  ['T7', [902,676,130,37]],
+  ['T8', [893,713,21,47]],
+  ['T9', [893,806,21,33]],
+  ['T10', [893,839,21,22]],
+  ['T11', [888,861,13,60]],
+  ['T12', [901,861,13,60]],
+] as const;
+
+// Geometry only: these placeholders are deliberately not navigation targets.
+function sportDraftDrawing() {
+  return `<g aria-label="Nebenräume am Turnsaal, vorläufig nummeriert">
+    ${sportDraftRooms.map(([id, [x, y, w, h]]) => `<g data-sport-draft-room="${id}">
+      <title>${id}: Nebenraum ohne bestätigten Namen</title>
+      <rect x="${x+0.5}" y="${y+0.5}" width="${w-1}" height="${h-1}" rx="1.5" style="fill:#f4eee1;stroke:#8c7953;stroke-width:1;stroke-dasharray:3 2"/>
+      <text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" style="fill:#59411c;font-size:${w<16?6:9}px;font-weight:650">${id}</text>
+    </g>`).join('')}
+  </g>`;
+}
+
 export function drawPlanPreview(floor: Floor) {
   return `<svg class="school-preview-svg" viewBox="${overviews[floor].join(' ')}" focusable="false">
     <path d="${floors[floor].outline}" class="plan-shell"/>
@@ -81,6 +108,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
         ${subline ? `<text class="plan-room-number" x="${centerX}" y="${centerY + 13}">${h(subline)}</text>` : ''}
       </g>`;
     }).join('')}
+    ${floor === 'eg' ? sportDraftDrawing() : ''}
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
       `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}">${name}</text>`).join('')}
     ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(443 713) rotate(-90)">Garderoben</text>' : ''}
