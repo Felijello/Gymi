@@ -6,10 +6,12 @@ services:
     environment:
       APP_ORIGIN: "https://${GYMI_DOMAIN:?GYMI_DOMAIN setzen}"
       APP_FINAL_ORIGIN: "${APP_FINAL_ORIGIN:-0}"
+      APP_PARENT_EVENING_DATA_DIR: /app/event-data
       APP_PARENT_EVENING: "${APP_PARENT_EVENING:-0}"
       APP_PARENT_EVENING_PUBLIC_INFO: "${APP_PARENT_EVENING_PUBLIC_INFO:-0}"
     volumes:
       - gymi_data:/state
+      - ./event-data:/app/event-data:ro
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

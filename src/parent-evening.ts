@@ -9,8 +9,9 @@ import { arrow, h, icon, page } from './views.js';
 
 const endOfEvent = Date.parse('2026-12-21T20:00:00+01:00');
 interface Entry { name: string; tract: number; floor: Floor; room: string }
-const source = join(config.dataDir, 'elternsprechtag-2026-12-21.json');
-const codeSource = join(config.dataDir, 'teacher-codes.json');
+const approvedEventDataDir = process.env.APP_PARENT_EVENING_DATA_DIR || config.dataDir;
+const source = join(approvedEventDataDir, 'elternsprechtag-2026-12-21.json');
+const codeSource = join(approvedEventDataDir, 'teacher-codes.json');
 function teacherCodes() {
   const clean = new Map<string, string>();
   try {
@@ -24,8 +25,8 @@ function teacherCodes() {
   return clean;
 }
 
-// The school-supplied list belongs in the runtime data directory, never in the
-// repository or the static assets. Non-local hosting requires explicit opt-in.
+// The server reads only the approved event files; never serve the directory as static assets.
+// Non-local hosting still requires explicit opt-in.
 export function parentEveningPublicInfo(now = Date.now()) {
   return now < endOfEvent && process.env.APP_PARENT_EVENING_PUBLIC_INFO === '1';
 }

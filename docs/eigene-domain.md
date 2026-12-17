@@ -7,6 +7,7 @@ git clone https://github.com/Felijello/Gymi.git
 cd Gymi
 cp deploy/compose.env.example .env
 # In .env GYMI_DOMAIN auf die eigene Domain setzen.
+# Für den Elternsprechtag beide APP_PARENT_EVENING-Schalter auf 1 setzen.
 docker compose config --quiet
 docker compose up -d --build
 docker compose ps
@@ -18,15 +19,11 @@ Entscheidend ist der Eingangstest unter `https://<domain>/s/eingang`. Eine Klass
 
 Das öffentliche Repository enthält weder Zugangsdaten noch eine Kopie des laufenden Datenbestands. Bestätigte Raumbelegungen und Fotos können getrennt über eine freigegebene Sicherung übernommen werden. Für den Umzug keine Anmeldedaten kopieren, sondern Konten auf dem neuen Server neu anlegen. Hinweise zu Sicherung und Wiederherstellung stehen in [Betrieb](betrieb.md).
 
-Für den **Elternsprechtag am 21.12.2026** liegt die [von der Schule zur Veröffentlichung freigegebene Raumliste](../event-data/elternsprechtag-2026-12-21.json) im Repository. Sie enthält nur Name, Trakt, Stockwerk und Raum, ohne individuelle Uhrzeiten. Auf dem neuen Server aus dem Projektordner importieren:
+Für den **Elternsprechtag am 21.12.2026** sind die freigegebene [Raumliste](../event-data/elternsprechtag-2026-12-21.json) und die [öffentlichen Lehrerkürzel](../event-data/teacher-codes.json) im Repo. Docker Compose bindet den Ordner serverseitig und schreibgeschützt ein; kein separater Import ist nötig. Setze in .env APP_PARENT_EVENING=1 und APP_PARENT_EVENING_PUBLIC_INFO=1 und führe docker compose up -d aus.
 
-```sh
-docker compose exec -T app sh -c 'umask 077; cat > /state/.elternsprechtag.tmp && mv /state/.elternsprechtag.tmp /state/elternsprechtag-2026-12-21.json' < event-data/elternsprechtag-2026-12-21.json
-# Jetzt in .env APP_PARENT_EVENING=1 und APP_PARENT_EVENING_PUBLIC_INFO=1 setzen.
-docker compose up -d
-```
+Unter https://<domain>/s/eingang testweise einen Lehrernamen oder HUL suchen. Die Raumliste wird am 21.12. um 20:00 Uhr Wiener Zeit automatisch ausgeblendet. Ohne Freigabe funktionieren Klasse, Raum und Gebäudeplan weiterhin. Für einen eigenen Node-Betrieb beide JSON-Dateien entweder im APP_DATA_DIR hinterlegen oder APP_PARENT_EVENING_DATA_DIR auf den freigegebenen Ordner setzen. Veröffentliche keine anderen Listen ohne Freigabe.
 
-Die Lehrersuche unter `https://<domain>/s/eingang` testen. Das Navi blendet die Liste am 21.12. um 20:00 Uhr Wiener Zeit automatisch aus. Ohne Import funktionieren Klasse, Raum und Gebäudeplan. Die freigegebene Datei nicht in das Docker-Image einbauen; andere Listen nur mit eigener Freigabe veröffentlichen. Weder `docker compose down -v` ausführen noch das Datenvolume löschen, wenn die Daten erhalten bleiben sollen.
+Die öffentliche Schulversion nutzt die im Code enthaltene Raumbelegung und Kartenwege. Die Live-Datenbank mit Admin-Konten und Sitzungen wird nicht benötigt. Neue Admin-Konten auf dem eigenen Server anlegen. Kein docker compose down -v ausführen, wenn die Daten erhalten bleiben sollen.
 
 ## Bestehende QR-Codes
 
