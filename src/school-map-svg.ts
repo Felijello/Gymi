@@ -130,7 +130,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
       </g>`;
     }).join('')}
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
-      `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}">${name}</text>`).join('')}
+      `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}"${name === 'Eingang' ? ` transform="translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})"` : ''}>${name}</text>`).join('')}
     ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(443 713) rotate(-90)">Garderoben</text>' : ''}
     ${connectors.map(stair => {
       const [x,y] = stair.symbol;
