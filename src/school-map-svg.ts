@@ -22,20 +22,65 @@ const roomBox = ([x, y, width, height]: NonNullable<Room['box']>) =>
   `x="${x + 1}" y="${y + 1}" width="${width - 2}" height="${height - 2}" rx="3"`;
 
 
-const sportDraftRooms = [
-  ['T1', [893,441,21,32]],
-  ['T2', [893,473,21,49]],
-  ['T3', [893,522,21,37]],
-  ['T4', [893,559,21,25]],
-  ['T5', [893,584,21,54]],
-  ['T6', [902,638,130,38]],
-  ['T7', [902,676,130,37]],
-  ['T8', [893,713,21,47]],
-  ['T9', [893,806,21,33]],
-  ['T10', [893,839,21,22]],
-  ['T11', [888,861,13,60]],
-  ['T12', [901,861,13,60]],
-] as const;
+// Map-only overlays traced from the numbered door plan; routing stays separate.
+type AnnexRoom = readonly [id: string, box: readonly [number, number, number, number],
+  name?: string, lines?: readonly string[]];
+const sportRooms: readonly AnnexRoom[] = [
+  ['60.03', [839,405,48,42], 'Sportlehrerinnen 1', ['Sport', 'Lehrerinnen 1']],
+  ['wc-sport-nord', [887,405,27,34], 'WC'],
+  ['60.04', [887,439,27,35], 'Garderobe Mädchen', ['Garderobe', 'Mädchen']],
+  ['60.05', [887,474,11,45], 'WC'],
+  ['waschraum-1', [898,474,16,22]],
+  ['waschraum-2', [898,496,16,23]],
+  ['60.06', [887,519,27,38], 'Garderobe Mädchen', ['Garderobe', 'Mädchen']],
+  ['60.07', [887,557,27,26], 'Sportlehrerinnen 2', ['Sport', 'Lehrerinnen 2']],
+  ['60.08', [887,583,27,55], 'Geräte'],
+  ['60.09', [887,638,10,37], 'Lager'],
+  ['sport-nebenraum-nord', [897,638,92,37]],
+  ['sport-nebenraum-nord-aussen', [989,638,43,37]],
+  ['60.10', [887,675,10,38], 'Lager'],
+  ['sport-nebenraum-sued', [897,675,92,38]],
+  ['sport-nebenraum-sued-aussen', [989,675,43,38]],
+  ['60.11', [887,713,27,21], 'Sportlehrer 1', ['Sportlehrer 1']],
+  ['60.12', [887,734,27,34], 'Garderobe Knaben', ['Garderobe', 'Knaben']],
+  ['60.13', [887,768,11,39], 'WC'],
+  ['waschraum-3', [898,768,16,19]],
+  ['waschraum-4', [898,787,16,20]],
+  ['60.14', [887,807,27,34], 'Garderobe Knaben', ['Garderobe', 'Knaben']],
+  ['60.15', [887,841,27,24], 'Sportlehrer 2', ['Sportlehrer 2']],
+  ['60.16', [887,865,27,56], 'Außengeräte'],
+  ['60.17', [838,875,29,46], 'Ausweichraum', ['Ausweich-', 'raum']],
+];
+const artStorage: readonly AnnexRoom[] = [
+  ['11.11', [166,744,38,63], 'Bildnerische Erziehung Sammlung', ['BE-Sammlung']],
+];
+
+function annexDrawing(floor: Floor) {
+  const rooms = floor === 'eg' ? sportRooms : artStorage;
+  return `<g aria-label="${floor === 'eg' ? 'Nebenräume am Turnsaal' : 'Nebenraum im Obergeschoss'}">
+    ${rooms.map(([id, [x, y, w, height], name, display]) => {
+      const roomNumber = /^\d{2}\.\d{2}$/.test(id) ? id : '';
+      const lines = [...(display ?? (name ? [name] : [])), ...(roomNumber ? [roomNumber] : [])];
+      const rotate = height > w * 1.15 && w <= 29;
+      const labelWidth = rotate ? height : w;
+      const labelHeight = rotate ? w : height;
+      const numberOnly = name === 'Lager' && labelHeight < 13;
+      const visible = numberOnly ? [roomNumber + ' Lager'] : lines;
+      const size = Math.min(7.5, (labelWidth - 3) / Math.max(1, ...visible.map(line => line.length * .59)),
+        (labelHeight - 2) / Math.max(1, visible.length * 1.12));
+      const cx = x + w / 2, cy = y + height / 2;
+      return `<g data-annex-room="${id}"${name ? ` aria-label="${h([roomNumber, name].filter(Boolean).join(' '))}"` : ''}>
+        <title>${h([roomNumber, name].filter(Boolean).join(' ') || 'Nebenraum ohne bestätigten Namen')}</title>
+        <rect x="${x+0.5}" y="${y+0.5}" width="${w-1}" height="${height-1}" rx="1.5"
+          style="fill:${name ? '#edf1e9' : '#f2eee4'};stroke:#87907d;stroke-width:1${name ? '' : ';stroke-dasharray:2 2'}"/>
+        ${visible.length ? `<text text-anchor="middle" dominant-baseline="central"
+          transform="translate(${cx} ${cy})${rotate ? ' rotate(-90)' : ''}"
+          style="fill:#304337;font-size:${size}px;font-weight:650">${visible.map((line, i) =>
+            `<tspan x="0" y="${(i-(visible.length-1)/2)*size*1.12}">${h(line)}</tspan>`).join('')}</text>` : ''}
+      </g>`;
+    }).join('')}
+  </g>`;
+}
 
 // Names confirmed by the photographed door signs, joined only to existing room numbers.
 const verifiedDoorLabels: Partial<Record<string, readonly string[]>> = {
@@ -48,17 +93,6 @@ const verifiedDoorLabels: Partial<Record<string, readonly string[]>> = {
   '50.03': ['Coaching', 'Room'],
   '50.05': ['Techn. Werken', 'Sammlung'],
 };
-
-// Geometry only: these placeholders are deliberately not navigation targets.
-function sportDraftDrawing() {
-  return `<g aria-label="Nebenräume am Turnsaal, vorläufig nummeriert">
-    ${sportDraftRooms.map(([id, [x, y, w, h]]) => `<g data-sport-draft-room="${id}">
-      <title>${id}: Nebenraum ohne bestätigten Namen</title>
-      <rect x="${x+0.5}" y="${y+0.5}" width="${w-1}" height="${h-1}" rx="1.5" style="fill:#f4eee1;stroke:#8c7953;stroke-width:1;stroke-dasharray:3 2"/>
-      <text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="central" style="fill:#59411c;font-size:${w<16?6:9}px;font-weight:650">${id}</text>
-    </g>`).join('')}
-  </g>`;
-}
 
 export function drawPlanPreview(floor: Floor) {
   return `<svg class="school-preview-svg" viewBox="${overviews[floor].join(' ')}" focusable="false">
@@ -127,7 +161,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
           ${subline ? `<text class="plan-room-number" x="${centerX}" y="${centerY + 13}">${h(subline)}</text>` : ''}`}
       </g>`;
     }).join('')}
-    ${floor === 'eg' ? sportDraftDrawing() : ''}
+    ${annexDrawing(floor)}
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
       `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}">${name}</text>`).join('')}
     ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(443 713) rotate(-90)">Garderoben</text>' : ''}
@@ -135,7 +169,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
       const [x,y] = stair.symbol;
       return `<g class="plan-facility" transform="translate(${x} ${y})"><rect x="-12" y="-10" width="24" height="20" rx="4"/><path d="M-7 5h4V2h4v-3h4v-4h3"/></g>`;
     }).join('')}
-    ${facilities[floor].map(([label, [x,y]]) => `<g class="plan-facility"><rect x="${x-16}" y="${y-8}" width="32" height="16" rx="3"/><text x="${x}" y="${y+3}">${label}</text></g>`).join('')}`;
+    ${facilities[floor].filter(([, [x, y]]) => floor !== 'eg' || x !== 910 || y !== 430).map(([label, [x,y]]) => `<g class="plan-facility"><rect x="${x-16}" y="${y-8}" width="32" height="16" rx="3"/><text x="${x}" y="${y+3}">${label}</text></g>`).join('')}`;
 }
 
 function chevrons([a,b]: Point[]) {
