@@ -36,7 +36,7 @@ if (!config.readOnlyDemo) {
 if (config.schoolMap) app.use(schoolRouter);
 app.use(publicRouter);
 app.use((_req, res) => res.status(404).send(page('Seite nicht gefunden',
-  heading('Dieser Link ist nicht verfügbar', 'Wähle deinen Startpunkt aus der Liste.') + link('/', 'Zu den Startpunkten', 'primary'))));
+  heading('Dieser Link ist nicht verfügbar', 'Wählen Sie Ihren Startpunkt aus der Liste.') + link('/', 'Zu den Startpunkten', 'primary'))));
 
 app.use((error: { status?: number; code?: string; name?: string }, req: Request, res: Response, next: NextFunction) => {
   if (res.headersSent) return next(error);
@@ -44,7 +44,7 @@ app.use((error: { status?: number; code?: string; name?: string }, req: Request,
   if (status === 500) console.error({ kind: 'request_error', method: req.method, name: error.name, code: error.code });
   if (req.path.startsWith('/bild/') || req.path.startsWith('/admin/bild/')) return res.status(status).end();
   const title = status === 413 ? 'Die Anfrage ist zu groß' : 'Die Seite konnte nicht geladen werden';
-  res.status(status).send(page(title, heading(title, 'Versuch es noch einmal oder öffne die Startseite.') + link('/', 'Zur Startseite', 'primary')));
+  res.status(status).send(page(title, heading(title, 'Versuchen Sie es noch einmal oder öffnen Sie die Startseite.') + link('/', 'Zur Startseite', 'primary')));
 });
 
 export default app;

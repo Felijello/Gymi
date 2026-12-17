@@ -27,6 +27,16 @@ const symbol = (name: string) => `<svg aria-hidden="true" viewBox="0 0 24 24" fi
   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${symbols[name] ?? ''}</svg>`;
 const query = (value: unknown) => typeof value === 'string' ? value.trim().slice(0, 100) : '';
 const entrance = locations.find(room => room.id === 'eingang')!;
+const qrLabels: Record<string, string> = {
+  eingang: 'Haupteingang',
+  'raum-10-19': 'Vor dem Sekretariat',
+  'raum-11-20': 'Vor dem Biologiesaal',
+  bibliothek: 'Bei der Bibliothek',
+  'raum-21-02': 'Im Gang bei 3F',
+  'raum-30-04': 'Vor dem Speisesaal',
+  'raum-51-03': 'Im Gang bei 2B',
+  'turnsaal-maedchen': 'Vor dem Turnsaal Mädchen',
+};
 
 function routeUrl(start: Room | undefined, target?: Room, step?: number, floor?: Floor, event = false) {
   const values = new URLSearchParams();
@@ -99,11 +109,10 @@ function showSchoolMap(req: Request, res: Response) {
   const explicitFloor = requestedFloor === 'eg' || requestedFloor === 'og' ? requestedFloor : undefined;
   const floor = explicitFloor ?? active?.floor ?? start?.floor ?? 'eg';
   const qr = req.query.via === 'qr' && start && !to;
-  const entranceQr = qr && start === entrance;
   const eventHome = !hasRoute && (!!entries.length || publicInfo);
-  const compact = entranceQr || (eventHome && !qr);
-  const targetHint = eventHome && entries.length ? 'Lehrkraft, Klasse oder Raum' : 'Klasse, Raum oder Ort';
-  const problem = from && !start || to && !target ? 'Wähle einen Eintrag aus der Suche oder gib die genaue Raumbezeichnung ein.'
+  const compact = !!qr || eventHome;
+  const targetHint = eventHome && entries.length ? 'Name, Kürzel, Klasse oder Raum' : 'Klasse, Raum oder Ort';
+  const problem = from && !start || to && !target ? 'Wählen Sie einen Eintrag aus der Suche oder geben Sie die genaue Raumbezeichnung ein.'
     : start && target && !steps.length ? 'Für dieses Start-Ziel-Paar ist kein Weg verfügbar.' : '';
   const payload = {
     options: locations.map(room => ({
@@ -122,9 +131,9 @@ function showSchoolMap(req: Request, res: Response) {
   };
   const display = (room: Room | undefined, entered: string) => room ? roomLabel(room, assignments) : entered;
   if (payload.teachers.length) res.setHeader("Cache-Control", "private, no-store");
-  res.status(problem ? 422 : 200).send(page('Schulkarte', `
+  res.status(problem ? 422 : 200).send(page('Raumplan', `
     <div class="school-head${hasRoute ? ' school-head-route' : ' school-head-home'}">
-      <div><h1>Schulkarte</h1></div>
+      <div><h1>Raumplan</h1></div>
       ${year ? `<span class="school-year">Schuljahr ${h(year)}</span>` : ''}
     </div>
     <div class="school-layout${hasRoute ? ' has-route' : ' school-home'}" data-school="${h(JSON.stringify(payload))}">
@@ -135,28 +144,28 @@ function showSchoolMap(req: Request, res: Response) {
         ${steps.length ? `<details class="school-edit"><summary><span>${symbol('route')} <span>Von <strong>${h(display(start, from))}</strong><br>nach <strong>${h(eventLabel ?? display(target, to))}</strong></span></span><span class="school-edit-label">Ändern</span></summary>` : ''}
         <form class="school-form" method="get" action="/">
           ${compact ? `<details class="school-qr-origin">
-            <summary><span>${icon('qr')} <span>Du bist ${start === entrance ? 'am <strong>Haupteingang</strong>' : `bei <strong>${h(display(start, from))}</strong>`}</span></span><span class="school-edit-label">Start ändern</span></summary>
+            <summary><span>${icon('qr')} <span>Sie sind hier: <strong>${h(start ? (qrLabels[start.id] ?? display(start, from)) : from)}</strong></span></span><span class="school-edit-label">Start ändern</span></summary>
             ${searchField('von', 'Von', display(start, from), 'Eingang oder Raum', symbol('start'))}
             <div class="school-choices" id="von-choices" aria-label="Startpunkte" role="listbox" hidden></div>
           </details>
           ${searchField('nach', 'Wohin', display(target, to), targetHint, icon('pin'))}
-          <div class="school-choices" id="nach-choices" aria-label="Ziele" role="listbox" hidden></div>` : `<div class="school-locations">
+          ` : `<div class="school-locations">
             ${searchField('von', 'Von', display(start, from), 'Eingang oder Raum', symbol('start'))}
             <button type="button" class="school-swap" data-swap aria-label="Start und Ziel tauschen" title="Start und Ziel tauschen" hidden>${symbol('swap')}</button>
             ${searchField('nach', 'Wohin', display(target, to), targetHint, icon('pin'))}
           </div>`}
           <datalist id="school-room-list">${payload.options.map(option =>
             `<option value="${h(option.label)}">${h(option.info)}</option>`).join('')}</datalist>
-          ${qr && !compact ? `<p class="school-qr">${icon('qr')} <span>Startpunkt per QR-Code: <strong>${h(roomLabel(start, assignments))}</strong></span></p>` : ''}
           ${problem ? `<p class="school-error" role="alert">${problem}</p>` : ''}
           ${eventHome ? `<p class="school-event-help">${entries.length
-            ? 'Vorname, Nachname, Klasse oder Raum eingeben.'
-            : 'Gib den Gesprächsraum aus der Schulmitteilung ein.'}</p>
+            ? 'Geben Sie einen Namen, ein Lehrerkürzel, eine Klasse oder einen Raum ein.'
+            : 'Geben Sie den Gesprächsraum aus der Schulmitteilung ein.'}</p>
           <div class="school-event-result" data-teacher-result role="status" hidden></div>
           ${entries.length ? `<noscript><a href="${h(parentEveningUrl(start))}">Lehrkräfte und Räume ansehen</a></noscript>` : ''}` : ''}
           <button type="submit" class="school-primary"><span>${symbol('route')} Route anzeigen</span>${arrow}</button>
           ${compact ? '' : `<div class="school-choices" id="von-choices" aria-label="Startpunkte" role="listbox" hidden></div>
-          <div class="school-choices" id="nach-choices" aria-label="Ziele" role="listbox" hidden></div>`}
+          `}
+          <div class="school-choices" id="nach-choices" aria-label="Ziele" role="listbox" hidden></div>
         </form>
         ${steps.length ? '</details>' : ''}
         ${steps.length || eventHome ? '' : emptyLegend(start, assignments)}
@@ -164,7 +173,7 @@ function showSchoolMap(req: Request, res: Response) {
       ${hasRoute ? '<section class="school-map" aria-label="Routenkarte">' : `<details class="school-map school-map-disclosure"${explicitFloor ? ' open' : ''}>
         <summary class="school-map-toggle">
           <span class="school-map-toggle-icon">${symbol('map')}</span>
-          <strong>Gebäudeplan${eventHome ? '<small>Erdgeschoss oder Obergeschoss antippen</small>' : ''}</strong>
+          <strong>Raumplan${eventHome ? '<small>Wählen Sie Erdgeschoss oder Obergeschoss.</small>' : ''}</strong>
           ${symbol('chevron')}
           <span class="school-plan-previews" aria-hidden="true">${(['eg','og'] as const).map(level =>
             `<span class="school-plan-preview" data-preview-floor="${level}">${drawPlanPreview(level)}<span>${floors[level].name}</span></span>`).join('')}</span>

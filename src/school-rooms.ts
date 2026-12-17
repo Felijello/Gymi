@@ -46,7 +46,7 @@ export function roomLabel(room: Room, assignments: Assignments) {
 }
 
 export function roomDescription(room: Room) {
-  return [room.number ? 'Raum ' + room.number : '', floors[room.floor].name].filter(Boolean).join(' · ');
+  return [room.number ? 'Raum ' + room.number : '', room.number ? 'Trakt ' + room.number[0] : '', floors[room.floor].name].filter(Boolean).join(' · ');
 }
 
 export function roomAliases(room: Room, assignments: Assignments) {

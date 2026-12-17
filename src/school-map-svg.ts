@@ -155,7 +155,7 @@ export function drawMap(floor: Floor, steps: GuideStep[], stepNumber: number, as
   const active = steps[stepNumber];
   const initialView = routeView(floor, steps, start, target, active?.floor === floor ? active : undefined, stepNumber === 0);
   return `<svg class="school-svg" data-detail="${!steps.length ? 'overview' : active?.room ? 'close' : 'route'}" role="img" aria-labelledby="school-svg-title" viewBox="${initialView.join(' ')}"
-    xmlns="http://www.w3.org/2000/svg"><title id="school-svg-title">Schulkarte · ${floors[floor].name}</title>
+    xmlns="http://www.w3.org/2000/svg"><title id="school-svg-title">Raumplan · ${floors[floor].name}</title>
     <defs><marker id="route-tip" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10z"/></marker></defs>
     ${(['eg','og'] as const).map(level => `<g data-plan-floor="${level}"${level !== floor ? ' class="plan-hide"' : ''}>
       <g class="plan-drawing${steps.some(item => item.floor === level && item.points.length) ? ' plan-routed' : ''}">${floorDrawing(level, assignments, steps.filter(item => item.floor === level), start, target)}</g>

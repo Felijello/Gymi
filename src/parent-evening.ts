@@ -10,6 +10,19 @@ import { arrow, h, icon, page } from './views.js';
 const endOfEvent = Date.parse('2026-12-21T20:00:00+01:00');
 interface Entry { name: string; tract: number; floor: Floor; room: string }
 const source = join(config.dataDir, 'elternsprechtag-2026-12-21.json');
+const codeSource = join(config.dataDir, 'teacher-codes.json');
+function teacherCodes() {
+  const clean = new Map<string, string>();
+  try {
+    const data: unknown = JSON.parse(readFileSync(codeSource, 'utf8'));
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      for (const [name, code] of Object.entries(data)) {
+        if (typeof code === 'string' && /^[A-Z0-9]{2,6}$/.test(code)) clean.set(name.normalize('NFC'), code);
+      }
+    }
+  } catch { /* An absent optional directory must not break the room list. */ }
+  return clean;
+}
 
 // The school-supplied list belongs in the runtime data directory, never in the
 // repository or the static assets. Non-local hosting requires explicit opt-in.
@@ -49,6 +62,9 @@ const doorCodes: Record<string, string> = {
   '2/og/4E': '21.07', '2/og/4F': '21.06', '2/og/5C': '21.01',
   '3/eg/6B Speisesaal': '30.04', '3/eg/8C Nachmittagsbetr.': '30.05',
   '4/eg/8B': '40.13', '4/eg/8D': '40.12', '4/og/7CD': '41.08', '4/og/5E': '41.09',
+  '1/eg/Chemie-Sammlung': '10.03', '1/eg/Musik-Sammlung': '10.25',
+  '1/og/Biologie-Sammlung': '11.19', '1/og/Physik-Sammlung': '11.03', '1/og/Silent Room': '11.17',
+  '5/eg/Coaching Room': '50.03', '5/eg/Techn. Werken Sammlung': '50.05',
   '5/eg/6AC': '50.04', '5/eg/8A': '50.11',
   '5/og/1A': '51.11', '5/og/1B': '51.10', '5/og/1C': '51.09',
   '5/og/1D': '51.08', '5/og/1E': '51.07', '5/og/1F': '51.06',
@@ -58,7 +74,8 @@ const doorCodes: Record<string, string> = {
 function eventRoom(entry: Entry) {
   const door = doorCodes[[entry.tract, entry.floor, entry.room].join('/')];
   return locations.find(room => room.floor === entry.floor && (door ? room.number === door :
-    entry.tract === 5 && entry.room === 'Bibliothek' && room.id === 'bibliothek'));
+    entry.tract === 5 && ((entry.room === 'Bibliothek' && room.id === 'bibliothek') ||
+      (entry.room === '5A' && room.id === 'raum-bibliothek-nebenraum'))));
 }
 
 const entrance = locations.find(room => room.id === 'eingang')!;
@@ -76,7 +93,7 @@ export function showParentEvening(req: Request, res: Response, next: () => void)
       .map(room => `<option value="${h(roomLabel(room, assignments))}"></option>`).join('');
     return res.send(page('Elternsprechtag', `
       <div class="parent-directory">
-        <a class="parent-back" href="/s/eingang">← Zur Schulkarte</a>
+        <a class="parent-back" href="/s/eingang">← Zum Raumplan</a>
         <header class="school-head parent-head"><div><p>Montag, 21. Dezember · 16:00–20:00 Uhr</p><h1>Elternsprechtag</h1></div></header>
         <p class="parent-help">Sehen Sie den Gesprächsraum in der Mitteilung der Schule nach. Geben Sie dann die Raum- oder Klassenbezeichnung ein. Ihren gebuchten Termin finden Sie in WebUntis.</p>
         <form class="school-planner parent-controls" action="/" method="get">
@@ -92,13 +109,15 @@ export function showParentEvening(req: Request, res: Response, next: () => void)
   }
   res.setHeader("Cache-Control", "private, no-store");
   // Avoid room-guessing and only offer routes that the graph can actually calculate.
+  const codes = teacherCodes();
   const cards = entries.map((entry) => {
+    const code = codes.get(entry.name.normalize('NFC'));
     const target = eventRoom(entry);
     const routed = target && !!guide(start, target, entry.room);
     const url = target ? '/?' + new URLSearchParams({ von: start.id, nach: target.id, anlass: 'elternsprechtag' }) : '';
     const place = entry.room === '8C Nachmittagsbetr.' ? '8C · Nachmittagsbetreuung' : entry.room;
-    return `<li data-evening-entry data-name="${h(entry.name)}">
-      <div class="parent-room"><strong>${h(entry.name)}</strong>
+    return `<li data-evening-entry data-name="${h(entry.name)}" data-code="${h(code ?? '')}">
+      <div class="parent-room"><strong>${h(entry.name)}${code ? ' (' + h(code) + ')' : ''}</strong>
         <span>${h(place)} · Trakt ${entry.tract} · ${floors[entry.floor].name}</span>
         ${routed ? '' : '<small>Keine digitale Route. Bitte der Beschilderung folgen.</small>'}
       </div>
@@ -108,19 +127,19 @@ export function showParentEvening(req: Request, res: Response, next: () => void)
   const back = start === entrance ? '/s/eingang' : '/?' + new URLSearchParams({ von: start.id });
   res.send(page('Elternsprechtag', `
     <div class="parent-directory">
-      <a class="parent-back" href="${h(back)}">← Zur Schulkarte</a>
+      <a class="parent-back" href="${h(back)}">← Zum Raumplan</a>
       <header class="school-head parent-head"><div><p>Montag, 21. Dezember · 16:00–20:00 Uhr</p><h1>Elternsprechtag</h1></div></header>
       <p class="parent-help">Lehrkraft finden und den Weg zum Gesprächsraum anzeigen.</p>
       <section class="parent-controls" data-evening-controls hidden aria-label="Lehrkraft suchen">
         <label for="parent-search">Name der Lehrkraft</label>
-        <div class="school-input">${icon('pin')}<input type="search" id="parent-search" placeholder="Vor- oder Nachname"
+        <div class="school-input">${icon('pin')}<input type="search" id="parent-search" placeholder="Name oder Lehrerkürzel"
           autocomplete="off" spellcheck="false" maxlength="80"></div>
       </section>
       <p class="parent-note">Start: ${h(start === entrance ? 'Haupteingang' : start.name || start.classes || ('Raum ' + start.number))}.
         Den gebuchten Termin finden Sie in WebUntis.</p>
       <p class="parent-count" role="status" data-evening-count>${entries.length} Einträge</p>
       <ul class="parent-results" aria-label="Lehrkräfte und Räume">${cards}</ul>
-      <p class="parent-empty" data-evening-empty hidden>Keine passende Lehrkraft. Prüfen Sie den Namen.</p>
+      <p class="parent-empty" data-evening-empty hidden>Keine passende Lehrkraft. Prüfen Sie den Namen oder das Kürzel.</p>
     </div><script defer src="/assets/parent-evening.js"></script>`, { schoolMap: true }));
 }
 
@@ -135,11 +154,13 @@ export function parentEveningRoomLabel(target: Room, entries: Entry[]) {
   return entries.find(entry => eventRoom(entry)?.id === target.id)?.room;
 }
 export function parentEveningSearchOptions(start: Room | undefined, entries: Entry[]) {
+  const codes = teacherCodes();
   return entries.map(entry => {
     const target = eventRoom(entry);
+    const code = codes.get(entry.name.normalize('NFC'));
     return {
-      label: entry.name, aliases: entry.name.split(/[\s-]+/u),
-      info: [entry.room, 'Trakt ' + entry.tract, floors[entry.floor].short].join(' · '),
+      label: entry.name, code, aliases: entry.name.split(/[\s-]+/u),
+      info: [entry.room, 'Trakt ' + entry.tract, floors[entry.floor].name, code ? 'Kürzel ' + code : ''].filter(Boolean).join(' · '),
       teacher: true, target: start && target && guide(start, target, entry.room) ? target.id : undefined,
     };
   });

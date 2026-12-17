@@ -110,7 +110,7 @@ function directions(floor: Floor, segment: Point[], detail: string): GuideStep[]
       (current[1] - previous[1]) * (next[0] - current[0]) : 0;
     const kind = turn < 0 ? 'left' : turn > 0 ? 'right' : 'straight';
     const title = kind === 'left' ? 'Links abbiegen' : kind === 'right' ? 'Rechts abbiegen' : 'Dem Pfeil folgen';
-    return { floor, kind, title, detail: index === points.length - 2 ? detail : 'Folge dem Gang bis zur nächsten Abbiegung.', points: [current, next] };
+    return { floor, kind, title, detail: index === points.length - 2 ? detail : 'Folgen Sie dem Gang bis zur nächsten Abbiegung.', points: [current, next] };
   });
 }
 
@@ -118,7 +118,7 @@ export function guide(start: Room, target: Room, targetLabel: string): GuideStep
   const arrival: GuideStep = { floor: target.floor, kind: 'arrival', title: 'Ziel erreicht',
     detail: target.number ? targetLabel + ' · Raum ' + target.number : targetLabel,
     points: [], room: target };
-  if (start.id === target.id) return [{ ...arrival, title: 'Du bist schon am Ziel' }];
+  if (start.id === target.id) return [{ ...arrival, title: 'Sie sind bereits am Ziel' }];
   const ids = shortest(start, target);
   if (!ids) return;
   const instructions: GuideStep[] = [];
@@ -130,14 +130,14 @@ export function guide(start: Room, target: Room, targetLabel: string): GuideStep
     const stairs = graph.get(ids[index])!.edges.find(edge => edge.to === next)?.stairs;
     points.push(node.point);
     if (!stairs) continue;
-    instructions.push(...directions(floor, points, 'Geh bis zur Treppe.'));
+    instructions.push(...directions(floor, points, 'Gehen Sie bis zur Treppe.'));
     instructions.push({ floor, kind: 'stairs', title: 'Ins ' + floors[target.floor].name,
-      detail: 'Nimm die ' + stairs.name + '. Tippe oben bzw. unten auf Weiter.',
+      detail: 'Nehmen Sie die ' + stairs.name + '. Tippen Sie oben bzw. unten auf „Weiter“.',
       points: [node.point, stairs.symbol] });
     floor = target.floor;
     points = [];
   }
   points.push(target.point);
-  instructions.push(...directions(floor, points, 'Folge dem Pfeil bis zu ' + targetLabel + '.'));
+  instructions.push(...directions(floor, points, 'Folgen Sie dem Pfeil bis zu ' + targetLabel + '.'));
   return [...instructions, arrival];
 }

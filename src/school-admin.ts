@@ -29,7 +29,7 @@ function editor(res: Response, options: {
   const uploadEnabled = Boolean(tesseract || geminiEnabled);
   const localMode = tesseract ? '<option value="local">Lokal · Tesseract</option>' : '';
   const cloudMode = geminiEnabled ? '<option value="gemini">Google Gemini</option>' : '';
-  adminPage(res, title, `${heading(title, 'Klassen für das Schuljahr Räumen zuordnen.', link('/', 'Schulkarte öffnen'))}
+  adminPage(res, title, `${heading(title, 'Klassen für das Schuljahr Räumen zuordnen.', link('/', 'Raumplan öffnen'))}
     ${options.info ? notice(options.info) : ''}${options.error ? notice(options.error, 'error') : ''}
     <div class="flow">
       <section class="editor"><h2>Raumpläne einlesen</h2>
@@ -71,7 +71,7 @@ function editor(res: Response, options: {
     </div>`, section, options.status);
 }
 schoolAdmin.get('/raumplan', (req, res) => editor(res, {
-  info: req.query.saved === '1' ? 'Die Raumbelegung ist auf der Schulkarte aktualisiert.' : undefined,
+  info: req.query.saved === '1' ? 'Die Raumbelegung ist auf der Raumplan aktualisiert.' : undefined,
 }));
 schoolAdmin.get('/raumplan/qr', async (req, res) => {
   const room = locations.find(item => item.id === req.query.start);

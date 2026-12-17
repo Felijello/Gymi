@@ -26,7 +26,7 @@ export const arrow = icon('arrow');
 export function page(title: string, body: string, options: {
   section?: string; csrf?: string; wide?: boolean; print?: boolean; focus?: boolean; schoolMap?: boolean
 } = {}) {
-  const tabs = config.schoolMap ? [['/admin/raumplan', 'Raumbelegung'], ['/', 'Schulkarte']] : [
+  const tabs = config.schoolMap ? [['/admin/raumplan', 'Raumbelegung'], ['/', 'Raumplan']] : [
     ['/admin', 'Übersicht'], ['/admin/startpunkte', 'Startpunkte'], ['/admin/ziele', 'Ziele'],
     ['/admin/routen', 'Routen'], ['/admin/fotos', 'Fotos'], ['/admin/druck', 'QR-Schilder'],
   ];
@@ -40,14 +40,14 @@ export function page(title: string, body: string, options: {
   <header class="site-header"><div class="frame"><a class="brand" href="/">
     <span class="brand-icon">${icon('sign')}</span><span>Gym ND <strong>Navi</strong></span></a>
     ${options.csrf ? `<form method="post" action="/admin/abmelden"><input type="hidden" name="csrf" value="${h(options.csrf)}"><button class="plain" type="submit">Abmelden</button></form>` :
-    config.readOnlyDemo ? '' : '<a class="header-link" href="/admin">Pflegebereich</a>'}
+    ''}
   </div></header>
   ${options.csrf ? `<nav class="admin-nav" aria-label="Pflegebereich"><div class="frame">${tabs.map(([url, name]) =>
     `<a href="${url}"${options.section === url ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</div></nav>` : ''}
   ${config.demo && !options.print ? `<div class="mode-strip"><div class="frame">${icon('info')}<span><strong>Demo</strong> · Fiktive Orte und Wege</span></div></div>` : ''}
   <main id="inhalt" class="frame${options.schoolMap ? ' school-main' : options.wide ? ' wide' : ''}" tabindex="-1"${options.focus ? ' data-focus-heading' : ''}>${body}</main>
   <footer class="site-footer"><div class="frame"><span>Gym ND Navi <span class="footer-divider">/</span> Gymnasium Neusiedl am See</span>
-  <a href="/">${config.schoolMap ? 'Schulkarte' : 'Startpunkte'}</a></div></footer></body></html>`;
+  <a href="/">${config.schoolMap ? 'Raumplan' : 'Startpunkte'}</a></div></footer></body></html>`;
 }
 
 export function link(url: string, label: string, kind = 'secondary', after = '') {

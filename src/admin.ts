@@ -18,7 +18,7 @@ const form = urlencoded({ extended: false, limit: '16kb', parameterLimit: 40 });
 
 function signInPage(res: Response, user = '', message = '', status = 200) {
   res.status(status).send(page('Anmelden', `<div class="login-panel">
-    <span class="row-icon">${icon('sign')}</span>${heading('Pflegebereich', 'Melde dich mit deinem persönlichen Konto an.')}
+    <span class="row-icon">${icon('sign')}</span>${heading('Pflegebereich', 'Melden Sie sich mit Ihrem persönlichen Konto an.')}
     ${message ? notice(message, 'error') : ''}
     <form method="post" action="/admin/anmelden">
     ${input('username', 'Benutzername', user, {}, { max: 64, required: true, autocomplete: 'username' })}

@@ -21,12 +21,12 @@ function home(res: Response, reason = '', status = 200) {
   const points = starts().filter(startIsPublic);
   res.status(status).send(page('Startpunkt wählen', `
   ${reason ? notice(reason, 'error') : ''}
-  ${heading('Startpunkt wählen', 'Wähle den Ort, an dem du gerade stehst.')}
+  ${heading('Startpunkt wählen', 'Wählen Sie den Ort, an dem Sie gerade stehen.')}
   <div class="public-grid"><section aria-label="Startpunkte">
   ${points.length ? `<ul class="directory">${points.map(start => listRow(startUrl(start.id), start.name, details(start.building, start.floor), 'pin')).join('')}</ul>` :
   notice('Derzeit gibt es keine freigegebenen Startpunkte. Bitte frag in der Schule nach dem Weg.')}
   </section><aside class="scan-help"><span class="row-icon">${icon('qr')}</span>
-    <h2>Ein Schild vor dir?</h2><p>Scanne den QR-Code mit der Handykamera, um deinen Startpunkt direkt zu öffnen.</p>
+    <h2>Ein QR-Schild in Ihrer Nähe?</h2><p>Scannen Sie den QR-Code mit Ihrer Handykamera, um Ihren Startpunkt direkt zu öffnen.</p>
   </aside></div>`, { focus: !!reason }));
 }
 
@@ -35,7 +35,7 @@ export const searchFields = (target: Destination) => [target.name, target.room, 
 
 function location(start: Start, preview: boolean) {
   return `<div class="location-panel">
-  <span class="location-icon">${icon('pin')}</span><div><p>Du bist hier</p><h1 tabindex="-1">${h(start.name)}</h1>
+  <span class="location-icon">${icon('pin')}</span><div><p>Sie sind hier</p><h1 tabindex="-1">${h(start.name)}</h1>
   ${details(start.building, start.floor) ? `<p class="location-detail">${h(details(start.building, start.floor))}</p>` : ''}</div>
   ${preview ? '' : '<a href="/">Startpunkt wechseln ' + arrow + '</a>'}</div>`;
 }
@@ -61,7 +61,7 @@ export function targetPage(start: Start, query: string, preview = false) {
       listRow(pathUrl(start.id, target.id) + (target.at_start === start.id ? '' :
         `?v=${routeByPair(start.id, target.id)?.published_version}`), target.name, meta, 'door');
   }).join('')}</ul>` : (other.length ? '' : notice(query ? 'Kein Ziel gefunden. Versuch einen anderen Namen oder die Raumnummer.' :
-    'Von diesem Startpunkt gibt es noch keinen bestätigten Weg. Wähle einen anderen Startpunkt.'))}
+    'Von diesem Startpunkt gibt es noch keinen bestätigten Weg. Wählen Sie einen anderen Startpunkt.'))}
   ${other.length ? `<div class="unavailable"><h3>Von diesem Startpunkt gibt es noch keinen bestätigten Weg</h3>
     <ul>${other.map(target => `<li>${h(target.name)}${target.room ? ` · Raum ${h(target.room)}` : ''}</li>`).join('')}</ul>
     <a href="/">Startpunkt wechseln</a></div>` : ''}
@@ -72,8 +72,8 @@ function findStart(req: Request<{ start: string }>, res: Response) {
   const id = req.params.start;
   const start = valid(id) ? startById(id) : undefined;
   if (!startIsPublic(start)) {
-    home(res, start ? 'Dieser QR-Startpunkt ist nicht verfügbar. Wähle deinen Standort aus der Liste.' :
-      'Dieser QR-Code ist unbekannt. Wähle deinen Standort aus der Liste.', 404);
+    home(res, start ? 'Dieser QR-Startpunkt ist nicht verfügbar. Wählen Sie Ihren Standort aus der Liste.' :
+      'Dieser QR-Code ist unbekannt. Wählen Sie Ihren Standort aus der Liste.', 404);
     return;
   }
   return start;
@@ -81,7 +81,7 @@ function findStart(req: Request<{ start: string }>, res: Response) {
 
 export function arrival(target: Destination, start: Start, already: boolean, lastPhoto = '') {
   return `<div class="flow walk"><div class="arrival"><span class="location-icon">${icon('check')}</span>
-    <p>${already ? 'Du bist schon am Ziel' : 'Ziel erreicht'}</p><h1 tabindex="-1">${h(target.name)}</h1>
+    <p>${already ? 'Sie sind bereits am Ziel' : 'Ziel erreicht'}</p><h1 tabindex="-1">${h(target.name)}</h1>
     <p>${h(target.landmark)}${target.room ? ` · Raum ${h(target.room)}` : ''}</p></div>
     ${lastPhoto}
     <div class="walk-actions">${link(startUrl(start.id), 'Anderes Ziel wählen', 'primary', arrow)}${link('/', 'Startpunkt wechseln')}</div>
@@ -128,7 +128,7 @@ function routePage(req: Request<{ start: string; target: string; step?: string }
     return;
   }
   if (!target?.active || !route || route.published_version === null) {
-    res.status(404).send(page('Weg nicht verfügbar', heading('Dieser Weg ist nicht verfügbar', 'Wähle ein anderes Ziel oder wechsle den Startpunkt.') +
+    res.status(404).send(page('Weg nicht verfügbar', heading('Dieser Weg ist nicht verfügbar', 'Wählen Sie ein anderes Ziel oder wechseln Sie den Startpunkt.') +
       `<div class="walk-actions">${link(startUrl(start.id), 'Zur Zielauswahl', 'primary')}${link('/', 'Startpunkt wechseln')}</div>`));
     return;
   }

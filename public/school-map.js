@@ -51,7 +51,7 @@ if (layout) {
   function selectFloor(next) {
     floor = next;
     layout.querySelector('[data-map-floor-name]').textContent = levels[floor];
-    layout.querySelector('#school-svg-title').textContent = 'Schulkarte · ' + levels[floor];
+    layout.querySelector('#school-svg-title').textContent = 'Raumplan · ' + levels[floor];
     layout.querySelectorAll('[data-plan-floor]').forEach(group => group.classList.toggle('plan-hide', group.dataset.planFloor !== floor));
     floorLinks.forEach(link => link.setAttribute('aria-current', String(link.dataset.floor === floor)));
   }
@@ -252,7 +252,9 @@ if (layout) {
     const input = layout.querySelector('#nach');
     if (!input || !teachers.length) return;
     const terms = searchTokens(input.value).filter(Boolean);
-    const exact = teachers.filter(option => searchTokens(option.label).some(token => terms.includes(token)));
+    const text = input.value.trim();
+    const codeMatches = teachers.filter(option => option.code && text.toUpperCase() === option.code);
+    const exact = codeMatches.length ? codeMatches : teachers.filter(option => searchTokens(option.label).some(token => terms.includes(token)));
     const teacher = pickedTeacher?.label === input.value ? pickedTeacher : exact.length === 1 ? exact[0] : undefined;
     if (!teacher) return;
     event.preventDefault();
@@ -292,7 +294,7 @@ if (layout) {
         .sort((a, b) => a.label.localeCompare(b.label, 'de-AT')) : [];
       const nameParts = input.value.match(/[\p{L}\p{M}]+/gu)?.map(searchTokens) ?? [];
       const matchingTeachers = id === 'nach' && nameParts.length && !/\d/u.test(input.value)
-        ? teachers.map(option => ({ option, rank: nameParts.reduce((sum, part) => sum +
+        ? teachers.map(option => ({ option, rank: option.code === input.value.trim().toUpperCase() ? -1 : nameParts.reduce((sum, part) => sum +
           Math.min(...option.tokens.flatMap(token => part.map(word => wordRank(word, token)))), 0) }))
           .filter(match => Number.isFinite(match.rank)).sort((a, b) => a.rank - b.rank ||
             a.option.label.localeCompare(b.option.label, 'de-AT')).map(match => match.option)
