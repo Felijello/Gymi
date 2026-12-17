@@ -37,6 +37,18 @@ const sportDraftRooms = [
   ['T12', [901,861,13,60]],
 ] as const;
 
+// Names confirmed by the photographed door signs, joined only to existing room numbers.
+const verifiedDoorLabels: Partial<Record<string, readonly string[]>> = {
+  '10.03': ['Chemie', 'Sammlung'],
+  '10.04': ['Archiv'],
+  '10.25': ['Musik', 'Sammlung'],
+  '11.03': ['Physik', 'Sammlung'],
+  '11.17': ['Silent Room'],
+  '11.19': ['Biologie', 'Sammlung'],
+  '50.03': ['Coaching', 'Room'],
+  '50.05': ['Techn. Werken', 'Sammlung'],
+};
+
 // Geometry only: these placeholders are deliberately not navigation targets.
 function sportDraftDrawing() {
   return `<g aria-label="Nebenräume am Turnsaal, vorläufig nummeriert">
@@ -101,11 +113,18 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
       const centerX = x + w / 2;
       const centerY = y + height / 2;
       const size = Math.min(classes ? 17 : 15, (w - 8) / Math.max(1, label.length * .54));
-      return `<g class="plan-room ${kind}${selected}${context}">
+      const sign = room.number && !classes ? verifiedDoorLabels[room.number] : undefined;
+      const signSize = sign ? Math.min(9, (w - 5) / (Math.max(...sign.map(line => line.length)) * .64),
+        (height - 5) / (sign.length + 1)) : 0;
+      const signLines = sign && [...sign, room.number!];
+      return `<g class="plan-room ${kind}${selected}${context}"${sign ? ` data-door-sign="${h(room.number!)}"` : ''}>
+        ${sign ? `<title>${h(room.number!)} · ${h(sign.join(' ').replace('Techn.', 'Technisches'))}</title>` : ''}
         <rect ${roomBox(box)}/>
         <line class="plan-door" x1="${door[0]}" y1="${door[1]}" x2="${door[2]}" y2="${door[3]}"/>
-        ${label ? `<text class="plan-room-name" x="${centerX}" y="${centerY}" font-size="${size}">${h(label)}</text>` : ''}
-        ${subline ? `<text class="plan-room-number" x="${centerX}" y="${centerY + 13}">${h(subline)}</text>` : ''}
+        ${signLines ? `<text class="plan-room-name" font-size="${signSize}">${signLines.map((line, i) =>
+          `<tspan x="${centerX}" y="${centerY + (i - (signLines.length - 1) / 2) * signSize * 1.08}">${h(line)}</tspan>`).join('')}</text>` :
+          `${label ? `<text class="plan-room-name" x="${centerX}" y="${centerY}" font-size="${size}">${h(label)}</text>` : ''}
+          ${subline ? `<text class="plan-room-number" x="${centerX}" y="${centerY + 13}">${h(subline)}</text>` : ''}`}
       </g>`;
     }).join('')}
     ${floor === 'eg' ? sportDraftDrawing() : ''}
