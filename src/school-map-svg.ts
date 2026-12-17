@@ -39,6 +39,7 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', '60.15', 'Sportlehrer 2', [887,841,27,24], ['Sport', 'Lehrer 2']],
   ['eg', '60.16', 'Außengeräte', [887,865,27,56], ['Außen-', 'geräte']],
   ['eg', '60.17', 'Ausweichraum', [838,875,29,46], ['Ausweich-', 'raum']],
+  ['og', '41.10', 'Textiles Werken Sammlung', [678,452,53,22], ['Textiles Werken', 'Sammlung']],
   ['og', '11.11', 'Bildnerische Erziehung Sammlung', [166,744,38,63], ['BE-', 'Sammlung']],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
