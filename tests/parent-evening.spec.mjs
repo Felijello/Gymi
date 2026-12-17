@@ -46,7 +46,7 @@ test('Entrance has one visible search for teachers and rooms, plus both plan pre
   await page.goto('/s/eingang');
   await expect(page.getByRole('combobox', { name: 'Von', exact: true })).toBeHidden();
   const search = page.getByRole('combobox', { name: 'Wohin' });
-  await expect(search).toHaveAttribute('placeholder', 'Lehrkraft, Klasse oder Raum');
+  await expect(search).toHaveAttribute('placeholder', 'Name, Kürzel, Klasse oder Raum');
   await expect(page.locator('.school-plan-previews svg')).toHaveCount(2);
   await expect(page.locator('.school-plan-previews')).toBeVisible();
   const results = page.getByRole('listbox', { name: 'Ziele' });
@@ -58,7 +58,7 @@ test('Entrance has one visible search for teachers and rooms, plus both plan pre
   await expect(results.getByRole('option', { name: /Ada Muster/ })).toHaveCount(0);
   await search.fill('Mller Ada');
   const result = results.getByRole('option', { name: /Ada Müller/ });
-  await expect(result).toContainText('5C · Trakt 2 · OG');
+  await expect(result).toContainText('5C · Trakt 2 · Obergeschoss');
   await expect(result).not.toContainText('Uhr');
   await result.click();
   await expect(page).toHaveURL(/[?&]nach=raum-21-01/);
@@ -68,4 +68,23 @@ test('Entrance has one visible search for teachers and rooms, plus both plan pre
   await results.getByRole('option', { name: /^4D/ }).click();
   await page.getByRole('button', { name: 'Route anzeigen' }).click();
   await expect(page.getByRole('region', { name: 'Routenkarte' })).toBeVisible();
+});
+
+
+test('A surname submitted directly opens a route and an unknown name stays readable', async ({ request }) => {
+  const match = await request.get('/?von=eingang&nach=Probe', { maxRedirects: 0 });
+  expect(match.status()).toBe(302);
+  expect(match.headers().location).toContain('nach=raum-10-17');
+  const unknown = await request.get('/?von=eingang&nach=unbekanntxyz');
+  expect(unknown.status()).toBe(422);
+  expect(await unknown.text()).toContain('Kein Treffer');
+});
+
+test('Impressum reachable from footer and marked noindex', async ({ page }) => {
+  await page.goto('/s/eingang');
+  await page.getByRole('link', { name: 'Impressum', exact: true }).click();
+  await expect(page).toHaveURL(/\/impressum$/);
+  await expect(page.getByRole('heading', { name: 'Impressum' })).toBeVisible();
+  await expect(page.getByText('Projekt der 7D')).toBeVisible();
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
 });

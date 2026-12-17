@@ -201,7 +201,13 @@
   .school-home { grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr); grid-template-areas:"planner map"; }
   .school-preview-svg { height:clamp(148px,27svh,255px); }
 }
+.school-text-results { margin:0; padding:0; display:grid; gap:6px; list-style:none; }
+.school-text-results li, .school-facility { display:grid; gap:4px; padding:9px 10px; background:#f3f8f5; border-radius:8px; }
+.school-text-results small { color:var(--school-soft); }
+.school-facility { font-size:.88rem; }
 @media (max-width:760px) {
+  .school-page:has(.has-route) .site-footer { padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .has-route .school-guide-controls { position:fixed; z-index:20; inset:auto 0 0; padding:8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background:#fff; border-top:1px solid var(--school-line); }
   .school-page .frame { width:calc(100% - 24px); }
   .school-page .school-main { padding-top:17px; }
   .school-head { margin:0 2px 13px; }

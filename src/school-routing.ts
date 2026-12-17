@@ -101,6 +101,20 @@ function simplify(points: Point[]) {
   return clean;
 }
 
+function hallDescription(floor: Floor, from: Point, to: Point) {
+  if (from[0] === to[0]) {
+    const corridor = from[0];
+    if (corridor === 876 && floor === 'eg') return 'Folgen Sie dem Gang vor den Turnsälen.';
+    if (corridor === 660) return 'Folgen Sie dem Gang im rechten Klassentrakt.';
+    if (corridor === 185) return 'Folgen Sie dem Gang im linken Trakt.';
+    if (corridor === 482) return 'Folgen Sie dem Gang im Mitteltrakt.';
+    if (corridor === 340 && floor === 'eg') return 'Gehen Sie durch die Aula.';
+  }
+  if (from[1] === to[1] && from[1] === 476) return 'Folgen Sie dem Verbindungsgang zwischen den Trakten.';
+  if (from[1] === to[1] && from[1] === 801 && floor === 'eg') return 'Folgen Sie dem Gang am Speisesaal.';
+  return 'Gehen Sie bis zur nächsten Markierung.';
+}
+
 function directions(floor: Floor, segment: Point[], detail: string): GuideStep[] {
   const points = simplify(segment);
   return points.slice(1).map((next, index) => {
@@ -110,7 +124,7 @@ function directions(floor: Floor, segment: Point[], detail: string): GuideStep[]
       (current[1] - previous[1]) * (next[0] - current[0]) : 0;
     const kind = turn < 0 ? 'left' : turn > 0 ? 'right' : 'straight';
     const title = kind === 'left' ? 'Links abbiegen' : kind === 'right' ? 'Rechts abbiegen' : 'Dem Pfeil folgen';
-    return { floor, kind, title, detail: index === points.length - 2 ? detail : 'Folgen Sie dem Gang bis zur nächsten Abbiegung.', points: [current, next] };
+    return { floor, kind, title, detail: index === points.length - 2 ? detail : hallDescription(floor, current, next), points: [current, next] };
   });
 }
 
@@ -132,12 +146,12 @@ export function guide(start: Room, target: Room, targetLabel: string): GuideStep
     if (!stairs) continue;
     instructions.push(...directions(floor, points, 'Gehen Sie bis zur Treppe.'));
     instructions.push({ floor, kind: 'stairs', title: 'Ins ' + floors[target.floor].name,
-      detail: 'Nehmen Sie die ' + stairs.name + '. Tippen Sie oben bzw. unten auf „Weiter“.',
+      detail: `Nehmen Sie die ${stairs.name} ${target.floor === 'og' ? 'nach oben' : 'nach unten'}. Tippen Sie erst am Treppenabsatz auf „Weiter“.`,
       points: [node.point, stairs.symbol] });
     floor = target.floor;
     points = [];
   }
   points.push(target.point);
-  instructions.push(...directions(floor, points, 'Folgen Sie dem Pfeil bis zu ' + targetLabel + '.'));
+  instructions.push(...directions(floor, points, target.box ? 'Gehen Sie zur markierten Tür: ' + targetLabel + '.' : 'Gehen Sie bis zum markierten Ziel: ' + targetLabel + '.'));
   return [...instructions, arrival];
 }

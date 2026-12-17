@@ -24,7 +24,7 @@ function home(res: Response, reason = '', status = 200) {
   ${heading('Startpunkt wählen', 'Wählen Sie den Ort, an dem Sie gerade stehen.')}
   <div class="public-grid"><section aria-label="Startpunkte">
   ${points.length ? `<ul class="directory">${points.map(start => listRow(startUrl(start.id), start.name, details(start.building, start.floor), 'pin')).join('')}</ul>` :
-  notice('Derzeit gibt es keine freigegebenen Startpunkte. Bitte frag in der Schule nach dem Weg.')}
+  notice('Derzeit gibt es keine freigegebenen Startpunkte. Bitte fragen Sie in der Schule nach dem Weg.')}
   </section><aside class="scan-help"><span class="row-icon">${icon('qr')}</span>
     <h2>Ein QR-Schild in Ihrer Nähe?</h2><p>Scannen Sie den QR-Code mit Ihrer Handykamera, um Ihren Startpunkt direkt zu öffnen.</p>
   </aside></div>`, { focus: !!reason }));
@@ -60,7 +60,7 @@ export function targetPage(start: Start, query: string, preview = false) {
     return preview ? `<li><div class="list-row"><span class="row-icon">${icon('door')}</span><span class="row-text"><strong>${h(target.name)}</strong><small>${h(meta)}</small></span></div></li>` :
       listRow(pathUrl(start.id, target.id) + (target.at_start === start.id ? '' :
         `?v=${routeByPair(start.id, target.id)?.published_version}`), target.name, meta, 'door');
-  }).join('')}</ul>` : (other.length ? '' : notice(query ? 'Kein Ziel gefunden. Versuch einen anderen Namen oder die Raumnummer.' :
+  }).join('')}</ul>` : (other.length ? '' : notice(query ? 'Kein Ziel gefunden. Versuchen Sie es mit einem anderen Namen oder der Raumnummer.' :
     'Von diesem Startpunkt gibt es noch keinen bestätigten Weg. Wählen Sie einen anderen Startpunkt.'))}
   ${other.length ? `<div class="unavailable"><h3>Von diesem Startpunkt gibt es noch keinen bestätigten Weg</h3>
     <ul>${other.map(target => `<li>${h(target.name)}${target.room ? ` · Raum ${h(target.room)}` : ''}</li>`).join('')}</ul>

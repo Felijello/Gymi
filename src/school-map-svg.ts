@@ -26,22 +26,12 @@ const roomBox = ([x, y, width, height]: NonNullable<Room['box']>) =>
 type MapRoom = Room & { mapOnly?: true; labelLines?: readonly string[] };
 type MapRoomSpec = readonly [Floor, string, string, NonNullable<Room['box']>, (readonly string[])?];
 const annexSpecs: readonly MapRoomSpec[] = [
-  ['eg', '60.03', 'Sportlehrerinnen 1', [839,405,48,42], ['Sport', 'Lehrerinnen 1']],
-  ['eg', '60.04', 'Garderobe Mädchen', [887,439,27,35], ['Garderobe', 'Mädchen']],
-  ['eg', '60.06', 'Garderobe Mädchen', [887,519,27,38], ['Garderobe', 'Mädchen']],
-  ['eg', '60.07', 'Sportlehrerinnen 2', [887,557,27,26], ['Sport', 'Lehrerinnen', '2']],
   ['eg', '60.08', 'Geräte', [887,583,27,55]],
   ['eg', '60.09', 'Lager', [887,638,27,37]],
   ['eg', '60.10', 'Lager', [887,675,27,38]],
-  ['eg', '60.11', 'Sportlehrer 1', [887,713,27,21], ['Sport', 'Lehrer 1']],
-  ['eg', '60.12', 'Garderobe Knaben', [887,734,27,34], ['Garderobe', 'Knaben']],
   ['eg', '60.14', 'Garderobe Knaben', [887,807,27,34], ['Garderobe', 'Knaben']],
-  ['eg', '60.15', 'Sportlehrer 2', [887,841,27,24], ['Sport', 'Lehrer 2']],
   ['eg', '60.16', 'Außengeräte', [887,865,27,56], ['Außen-', 'geräte']],
-  ['eg', '60.17', 'Ausweichraum', [838,875,29,46], ['Ausweich-', 'raum']],
-  ['og', '21.03', 'Serverraum', [678,353,53,43]],
   ['og', '41.10', 'Textiles Werken Sammlung', [678,452,53,22], ['Textiles Werken', 'Sammlung']],
-  ['og', '11.11', 'Bildnerische Erziehung Sammlung', [166,744,38,63], ['BE-', 'Sammlung']],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
   ([floor, number, name, box, labelLines]): MapRoom => {
@@ -60,6 +50,16 @@ const verifiedDoorLabels: Partial<Record<string, readonly string[]>> = {
   '11.19': ['Biologie', 'Sammlung'],
   '50.03': ['Coaching', 'Room'],
   '50.05': ['Techn. Werken', 'Sammlung'],
+  '60.03': ['Sport', 'Lehrerinnen 1'],
+  '60.04': ['Garderobe', 'Mädchen 1'],
+  '60.06': ['Garderobe', 'Mädchen 2'],
+  '60.07': ['Sport', 'Lehrerinnen', '2'],
+  '60.11': ['Sport', 'Lehrer 1'],
+  '60.12': ['Garderobe', 'Knaben 1'],
+  '60.15': ['Sport', 'Lehrer 2'],
+  '60.17': ['Ausweich-', 'raum'],
+  '21.03': ['Serverraum'],
+  '11.11': ['BE-', 'Sammlung'],
 };
 
 export function drawPlanPreview(floor: Floor) {
@@ -85,7 +85,7 @@ const landmarks: Record<Floor, [number, number, string][]> = {
   og: [[328,532,'Bibliothek']],
 };
 const shortNames: Record<string, string> = {
-  'Raum neben der Bibliothek': '', 'Turnsaal Mädchen': 'Turnsaal', 'Turnsaal Knaben': 'Turnsaal',
+  'WC im Erdgeschoss': 'WC', 'Raum neben der Bibliothek': '', 'Turnsaal Mädchen': 'Turnsaal', 'Turnsaal Knaben': 'Turnsaal',
 };
 
 function closeToRoute(room: Room, steps: GuideStep[]) {

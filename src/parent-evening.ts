@@ -70,6 +70,11 @@ const doorCodes: Record<string, string> = {
   '5/og/1A': '51.11', '5/og/1B': '51.10', '5/og/1C': '51.09',
   '5/og/1D': '51.08', '5/og/1E': '51.07', '5/og/1F': '51.06',
   '5/og/1G': '51.05', '5/og/2A': '51.04', '5/og/2B': '51.03',
+  '1/og/Bildner.-Sammlung': '11.11', '2/og/Serverraum': '21.03',
+  '6/eg/Sportlehrerinnen 1': '60.03', '6/eg/Garderobe Mädchen 1': '60.04',
+  '6/eg/Garderobe Mädchen 2': '60.06', '6/eg/Sportlehrerinnen 2': '60.07',
+  '6/eg/Sportlehrer 1': '60.11', '6/eg/Garderobe Knaben 1': '60.12',
+  '6/eg/Sportlehrer 2': '60.15', '6/eg/Ausweichraum': '60.17',
 };
 
 function eventRoom(entry: Entry) {
@@ -172,4 +177,5 @@ export const parentEveningRoomAliases: Record<string, string[]> = {
   'raum-10-17': ['Konferenzzimmer'],
   'raum-11-20': ['Biologiesaal'],
   'raum-10-13': ['Schulärztin'],
+  'raum-11-11': ['Bildner.-Sammlung', 'Kunstsammlung'],
 };

@@ -35,6 +35,7 @@ try {
   await cp('dist/search.js', join(output, 'assets', 'search.js'));
   await cp('deploy/demo-suche.js', join(output, 'assets', 'demo-suche.js'));
   await save('index.html', '/');
+  await save('impressum.html', '/impressum');
   await save('404.html', '/s/unbekannt', 404);
   const targets = destinations().filter(place => place.active);
   for (const point of starts().filter(startIsPublic)) {

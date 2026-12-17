@@ -34,6 +34,17 @@ if (!config.readOnlyDemo) {
   app.use('/admin', adminRouter);
 }
 if (config.schoolMap) app.use(schoolRouter);
+app.get('/impressum', (_req, res) => res.send(page('Impressum', `
+  <article class="legal-page">
+    ${heading('Impressum')}
+    <section><h2>Projekt der 7D</h2>
+    <p>Gym ND Navi ist ein Schulprojekt der 7D im Fach Informatik und Projektmanagement am Gymnasium Neusiedl am See.</p>
+    <p>Der Raumplan hilft Besucherinnen und Besuchern, sich im Schulgebäude zu orientieren. Vor Ort gelten die Beschilderung und die Hinweise der Schule.</p></section>
+    <section><h2>Schule und Kontakt</h2>
+    <p>Bundesgymnasium und Bundesrealgymnasium Neusiedl am See<br>Bundesschulstraße 3<br>7100 Neusiedl am See, Österreich</p>
+    <p><a href="mailto:office@gymnasium-neusiedl.at">office@gymnasium-neusiedl.at</a><br>
+    <a href="https://www.gymnasium-neusiedl.at/impressum/">Impressum der Schulwebsite</a></p></section>
+  </article>`)));
 app.use(publicRouter);
 app.use((_req, res) => res.status(404).send(page('Seite nicht gefunden',
   heading('Dieser Link ist nicht verfügbar', 'Wählen Sie Ihren Startpunkt aus der Liste.') + link('/', 'Zu den Startpunkten', 'primary'))));

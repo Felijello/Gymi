@@ -65,6 +65,16 @@ numbered('eg','40.13',[656,506,180,73],[746,506],[746,476],zone.north,'8B');
 numbered('eg','30.04',[544,738,142,54],[603,792],[603,801],zone.dining,'6B','Speisesaal');
 numbered('eg','30.05',[686,738,152,54],[747,792],[747,801],zone.dining,'8C');
 
+// Corridor-side thresholds, matched to the confirmed door signs and Trakt 6 plan.
+numbered('eg','60.03',[839,405,48,42],[876,447],[876,449],zone.sport,'','Sportlehrerinnen 1');
+numbered('eg','60.04',[887,439,27,35],[887,458],[876,458],zone.sport,'','Garderobe Mädchen 1');
+numbered('eg','60.06',[887,519,27,38],[887,540],[876,540],zone.sport,'','Garderobe Mädchen 2');
+numbered('eg','60.07',[887,557,27,26],[887,570],[876,570],zone.sport,'','Sportlehrerinnen 2');
+numbered('eg','60.11',[887,713,27,21],[887,724],[876,724],zone.sport,'','Sportlehrer 1');
+numbered('eg','60.12',[887,734,27,34],[887,751],[876,751],zone.sport,'','Garderobe Knaben 1');
+numbered('eg','60.15',[887,841,27,24],[887,853],[876,853],zone.sport,'','Sportlehrer 2');
+numbered('eg','60.17',[838,875,29,46],[867,898],[876,898],zone.sport,'','Ausweichraum');
+
 column('og', zone.west, 105, 61, 185, [[55,143,'11.20','','Biosaal'],[143,177,'11.30']]);
 column('og', zone.west, 123, 43, 185, [
   [177,224,'11.19'],[224,313,'11.18','3E'],[313,340,'11.17'],[340,452,'11.16','4D'],
@@ -85,13 +95,18 @@ column('og', zone.middle, 502, 42, 482, [[623,702,'51.03','2B'],[702,773,'51.04'
 numbered('og','41.08',[553,506,113,46],[606,506],[606,476],zone.north,'7C/D');
 numbered('og','41.09',[731,452,88,100],[731,476],[731,476],zone.north,'5E');
 
+numbered('og','21.03',[678,353,53,43],[678,376],[660,376],zone.north,'','Serverraum');
+numbered('og','11.11',[166,744,38,63],[185,744],[185,742],zone.west,'','Bildnerische Erziehung Sammlung');
+
 const landmarks: Room[] = [
   { id: 'eingang', name: 'Eingang', floor: 'eg', point: [340,580], hall: [340,580], zone: zone.aula, classes: '', aliases: ['Haupteingang'] },
   { id: 'aula', name: 'Aula', floor: 'eg', point: [340,523], hall: [340,523], zone: zone.aula, classes: '' },
   { id: 'garderoben', name: 'Garderoben', floor: 'eg', point: [449,701], hall: [482,701], zone: zone.middle, classes: '', aliases: ['Garderobe'] },
   { id: 'schulwarte', name: 'Schulwarte', floor: 'eg', box: [502,854,42,61], point: [502,884], hall: [482,884], zone: zone.middle, classes: '', aliases: ['Schulwart'] },
-  { id: 'turnsaal-maedchen', name: 'Turnsaal Mädchen', floor: 'eg', box: [914,403,118,235], point: [914,527], hall: [876,527], zone: zone.sport, classes: '', aliases: ['Sporthalle Mädchen'] },
-  { id: 'turnsaal-knaben', name: 'Turnsaal Knaben', floor: 'eg', box: [914,713,118,208], point: [914,824], hall: [876,824], zone: zone.sport, classes: '', aliases: ['Turnsaal Buben', 'Sporthalle Knaben'] },
+  { id: 'turnsaal-maedchen', name: 'Turnsaal Mädchen', floor: 'eg', box: [914,403,118,235], point: [914,496], hall: [876,496], zone: zone.sport, classes: '', aliases: ['Sporthalle Mädchen'] },
+  { id: 'turnsaal-knaben', name: 'Turnsaal Knaben', floor: 'eg', box: [914,713,118,208], point: [914,787], hall: [876,787], zone: zone.sport, classes: '', aliases: ['Turnsaal Buben', 'Sporthalle Knaben'] },
+  { id: 'wc-trakt-2-eg', name: 'WC im Erdgeschoss', floor: 'eg', box: [678,403,53,44],
+    point: [678,421], hall: [660,421], zone: 'Trakt 2', classes: '', aliases: ['WC', 'Klo', 'Toilette', 'Toiletten'] },
   { id: 'bibliothek', name: 'Bibliothek', floor: 'og', box: [247,506,158,53], point: [288,506], hall: [288,476], zone: zone.library, classes: '', aliases: ['Bücherei'] },
 ];
 const libraryClass: Room = { id: 'raum-bibliothek-nebenraum', name: 'Raum neben der Bibliothek', floor: 'og',
@@ -103,8 +118,8 @@ export const locations = [...landmarks, libraryClass, ...rooms];
 // Corridor centre lines and staircase landings share the same coordinates on each floor.
 export const halls: Record<Floor, Segment[]> = {
   eg: [[[185,476],[876,476]],[[185,55],[185,748]],[[340,476],[340,580]],[[660,120],[660,476]],
-    [[482,476],[482,1021]],[[482,801],[876,801]],[[876,403],[876,921]],[[185,551],[340,551]]],
-  og: [[[185,476],[731,476]],[[185,55],[185,807]],[[660,120],[660,476]],[[482,476],[482,1021]]],
+    [[482,476],[482,1021]],[[482,801],[876,801]],[[876,449],[876,921]],[[185,551],[340,551]]],
+  og: [[[185,476],[731,476]],[[185,55],[185,744]],[[660,120],[660,476]],[[482,476],[482,1021]]],
 };
 
 export const connectors = [
@@ -115,6 +130,6 @@ export const connectors = [
 ] as const;
 
 export const facilities: Record<Floor, [string, Point][]> = {
-  eg: [['Aufzug', [520,517]], ['WC', [705,421]], ['WC', [910,430]], ['WC', [522,602]]],
+  eg: [['Aufzug', [520,517]], ['WC', [910,430]], ['WC', [522,602]]],
   og: [['Aufzug', [520,517]], ['WC', [705,421]], ['WC', [523,581]]],
 };

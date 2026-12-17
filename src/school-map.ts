@@ -98,7 +98,23 @@ function showSchoolMap(req: Request, res: Response) {
   const publicInfo = parentEveningPublicInfo();
   const target = to ? findRoom(to, assignments) ?? (publicInfo ? locations.find(room =>
     parentEveningRoomAliases[room.id]?.flatMap(searchTerms).some(term => searchTerms(to).includes(term))) : undefined) : undefined;
-  const entries = !to || req.query.anlass === 'elternsprechtag' ? parentEveningEntries() : [];
+  const entries = !target || req.query.anlass === 'elternsprechtag' ? parentEveningEntries() : [];
+  const teacherOptions = !target && entries.length ? parentEveningSearchOptions(start, entries) : [];
+  const tokens = searchTerms(to).filter(Boolean);
+  const queryParts = to.match(/[\p{L}\p{M}]+/gu)?.map(searchTerms) ?? [];
+  const codeHits = teacherOptions.filter(teacher => teacher.code === to.toUpperCase());
+  const nameHits = to && !target ? teacherOptions.filter(teacher => {
+    const nameTokens = teacher.aliases.flatMap(searchTerms);
+    return searchTerms(teacher.label).some(token => tokens.includes(token)) ||
+      (queryParts.length > 0 && queryParts.every(part => part.some(token => nameTokens.includes(token))));
+  }) : [];
+  const hits = codeHits.length ? codeHits : nameHits;
+  if (start && !target && hits.length === 1 && hits[0].target) {
+    return res.redirect(302, routeUrl(start, locations.find(room => room.id === hits[0].target), undefined, undefined, true));
+  }
+  const buffet = !target && ['buffet', 'schulbuffet'].some(term => tokens.includes(term));
+  const diningRoom = buffet ? locations.find(room => room.id === 'raum-30-04') : undefined;
+  const toilet = !target && ['wc', 'klo', 'toilette', 'toiletten'].some(term => tokens.includes(term));
   const eventLabel = req.query.anlass === 'elternsprechtag' && target ? parentEveningRoomLabel(target, entries) : undefined;
   const event = !!eventLabel;
   const steps = start && target ? guide(start, target, eventLabel ?? roomLabel(target, assignments)) ?? [] : [];
@@ -108,18 +124,26 @@ function showSchoolMap(req: Request, res: Response) {
   const requestedFloor = req.query.etage;
   const explicitFloor = requestedFloor === 'eg' || requestedFloor === 'og' ? requestedFloor : undefined;
   const floor = explicitFloor ?? active?.floor ?? start?.floor ?? 'eg';
-  const qr = req.query.via === 'qr' && start && !to;
+  const qr = req.query.via === 'qr' && start && !hasRoute;
   const eventHome = !hasRoute && (!!entries.length || publicInfo);
   const compact = !!qr || eventHome;
   const targetHint = eventHome && entries.length ? 'Name, Kürzel, Klasse oder Raum' : 'Klasse, Raum oder Ort';
-  const problem = from && !start || to && !target ? 'Wählen Sie einen Eintrag aus der Suche oder geben Sie die genaue Raumbezeichnung ein.'
-    : start && target && !steps.length ? 'Für dieses Start-Ziel-Paar ist kein Weg verfügbar.' : '';
+  const problem = from && !start ? 'Dieser Startpunkt wurde nicht gefunden. Wählen Sie Ihren Standort erneut aus.'
+    : start && target && !steps.length ? 'Für dieses Start-Ziel-Paar ist kein Weg verfügbar. Bitte folgen Sie der Beschilderung.'
+    : to && !target && !hits.length && !buffet && !toilet ? 'Kein Treffer. Prüfen Sie die Schreibweise oder suchen Sie nach Kürzel, Klasse oder Raumnummer.' : '';
+  const textResults = hits.length && !target ? `<ul class="school-text-results" aria-label="Passende Lehrkräfte">${hits.map(hit =>
+    `<li><strong>${h(hit.label)}</strong><small>${h(hit.info)}</small>${hit.target
+      ? `<a href="${h(routeUrl(start, locations.find(room => room.id === hit.target), undefined, undefined, true))}">Weg anzeigen</a>`
+      : '<small>Für diesen Raum bitte der Beschilderung folgen.</small>'}</li>`).join('')}</ul>` : '';
+  const facilityResult = buffet ? `<p class="school-facility">Der Standort des Buffets beim Elternsprechtag ist nicht bestätigt. Bitte fragen Sie vor Ort nach.
+    ${diningRoom ? `<a href="${h(routeUrl(start, diningRoom))}">Weg zum Speisesaal anzeigen</a>` : ''}</p>`
+    : toilet ? '<p class="school-facility">Die Toiletten sind im Raumplan mit WC gekennzeichnet. Klappen Sie den Plan auf und wählen Sie Ihr Stockwerk.</p>' : '';
   const payload = {
     options: locations.map(room => ({
       label: roomLabel(room, assignments), info: roomDescription(room),
       aliases: [...roomAliases(room, assignments), ...(publicInfo ? parentEveningRoomAliases[room.id] ?? [] : [])],
     })),
-    teachers: eventHome && entries.length ? parentEveningSearchOptions(start, entries) : [],
+    teachers: eventHome ? teacherOptions : [],
     steps: steps.map((item, index) => ({
       floor: item.floor, kind: item.kind, title: item.title, detail: item.detail, icon: symbol(item.kind),
       view: routeView(item.floor, steps, start, target, item, index === 0),
@@ -143,6 +167,7 @@ function showSchoolMap(req: Request, res: Response) {
         ${event ? `<a class="parent-back" href="${h(routeUrl(start))}">← Zur Suche</a>` : ''}
         ${steps.length ? `<details class="school-edit"><summary><span>${symbol('route')} <span>Von <strong>${h(display(start, from))}</strong><br>nach <strong>${h(eventLabel ?? display(target, to))}</strong></span></span><span class="school-edit-label">Ändern</span></summary>` : ''}
         <form class="school-form" method="get" action="/">
+          ${qr ? '<input type="hidden" name="via" value="qr">' : ''}
           ${compact ? `<details class="school-qr-origin">
             <summary><span>${icon('qr')} <span>Sie sind hier: <strong>${h(start ? (qrLabels[start.id] ?? display(start, from)) : from)}</strong></span></span><span class="school-edit-label">Start ändern</span></summary>
             ${searchField('von', 'Von', display(start, from), 'Eingang oder Raum', symbol('start'))}
@@ -156,6 +181,7 @@ function showSchoolMap(req: Request, res: Response) {
           </div>`}
           <datalist id="school-room-list">${payload.options.map(option =>
             `<option value="${h(option.label)}">${h(option.info)}</option>`).join('')}</datalist>
+          ${textResults}${facilityResult}
           ${problem ? `<p class="school-error" role="alert">${problem}</p>` : ''}
           ${eventHome ? `<p class="school-event-help">${entries.length
             ? 'Geben Sie einen Namen, ein Lehrerkürzel, eine Klasse oder einen Raum ein.'
@@ -170,7 +196,7 @@ function showSchoolMap(req: Request, res: Response) {
         ${steps.length ? '</details>' : ''}
         ${steps.length || eventHome ? '' : emptyLegend(start, assignments)}
       </section>
-      ${hasRoute ? '<section class="school-map" aria-label="Routenkarte">' : `<details class="school-map school-map-disclosure"${explicitFloor ? ' open' : ''}>
+      ${hasRoute ? '<section class="school-map" aria-label="Routenkarte">' : `<details class="school-map school-map-disclosure"${explicitFloor || toilet ? ' open' : ''}>
         <summary class="school-map-toggle">
           <span class="school-map-toggle-icon">${symbol('map')}</span>
           <strong>Raumplan${eventHome ? '<small>Wählen Sie Erdgeschoss oder Obergeschoss.</small>' : ''}</strong>
