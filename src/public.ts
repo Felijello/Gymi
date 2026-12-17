@@ -98,11 +98,11 @@ export function stepView(options: {
   <div class="walk-heading"><h1 tabindex="-1">${h(title)}</h1>${free ? '<p>Stufenfreier Weg</p>' : ''}
   <p class="progress-label">Schritt <strong>${index}</strong> von ${count}</p>
   <div aria-hidden="true" class="progress">${Array.from({ length: count }, (_, step) => `<span class="${step < index ? 'done' : ''}"></span>`).join('')}</div></div>
-  ${photo || notice('Das Bild ist gerade nicht verfügbar. Lies die Anweisung und geh nur weiter, wenn du dich sicher orientieren kannst.')}
+  ${photo || notice('Das Bild ist gerade nicht verfügbar. Lesen Sie die Anweisung und gehen Sie nur weiter, wenn Sie sich sicher orientieren können.')}
   <p class="instruction">${h(instruction || 'Für diesen Abschnitt fehlt noch eine Anweisung.')}</p>
   <div class="walk-actions">${next ? link(next, last ? 'Ankunft anzeigen' : 'Weiter', 'primary', arrow) : ''}
     ${previous ? link(previous, 'Zurück') : ''}</div>
-  ${preview ? '' : '<p class="walk-help">Lädt das Bild langsam? Die Anweisung kannst du schon lesen.</p>'}
+  ${preview ? '' : '<p class="walk-help">Lädt das Bild langsam? Die Anweisung können Sie bereits lesen.</p>'}
   </div>`;
 }
 
@@ -112,7 +112,7 @@ publicRouter.get('/s/:start', (req, res) => {
   if (!start) return;
   const query = req.query.q;
   if (query !== undefined && (typeof query !== 'string' || query.length > 80)) {
-    res.status(400).send(page('Ziel suchen', notice('Gib höchstens 80 Zeichen ein.', 'error') + targetPage(start, '')));
+    res.status(400).send(page('Ziel suchen', notice('Geben Sie höchstens 80 Zeichen ein.', 'error') + targetPage(start, '')));
     return;
   }
   res.send(page(start.name, targetPage(start, query?.trim() ?? '')));
@@ -136,7 +136,7 @@ function routePage(req: Request<{ start: string; target: string; step?: string }
   const base = pathUrl(start.id, target.id);
   const version = route.published_version;
   if ((req.params.step || req.query.v !== undefined) && req.query.v !== String(version)) {
-    res.status(409).send(page('Weg wurde aktualisiert', heading('Dieser Weg wurde aktualisiert', 'Geh zum Startpunkt zurück, bevor du den neuen Weg beginnst.') +
+    res.status(409).send(page('Weg wurde aktualisiert', heading('Dieser Weg wurde aktualisiert', 'Gehen Sie zum Startpunkt zurück, bevor Sie den neuen Weg beginnen.') +
       link(startUrl(start.id), 'Zur Zielauswahl', 'primary')));
     return;
   }
