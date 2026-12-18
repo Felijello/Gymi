@@ -12,7 +12,7 @@ app.disable('etag');
 app.use((_req, res, next) => {
   res.set({
     'Cache-Control': 'private, no-store',
-    'Content-Security-Policy': "default-src 'none'; script-src 'self' 'sha256-FCgxnNf7/2xX+t+H2tnvFLLu9o7SEcHcdP0I65d6CfQ=' https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    'Content-Security-Policy': "default-src 'none'; script-src 'self' 'sha256-pS0GXEk1u7oW7Lv7nPqel+B+W3NbGDWGFFD+QRgcH/Q=' https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     'Referrer-Policy': 'same-origin',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
