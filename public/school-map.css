@@ -150,6 +150,7 @@
 .plan-route-outline { stroke:#fff; stroke-width:11; }
 .plan-route-base { stroke:#15936a; stroke-width:6.5; }
 .plan-stair-path .plan-route-base { stroke-dasharray:3 5; }
+.plan-divider { stroke:#a9b6af; stroke-width:1.4; stroke-dasharray:7 5; fill:none; }
 .plan-route-active { display:none; stroke:#075c42; stroke-width:7; stroke-dasharray:1; }
 .school-svg[data-detail="overview"] .plan-route-outline { stroke-width:14; }
 .school-svg[data-detail="overview"] .plan-route-base { stroke-width:9; }

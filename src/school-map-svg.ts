@@ -192,7 +192,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
     }).join('')}
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
       `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}"${name === 'Eingang' ? ` transform="translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})"` : ''}>${name}</text>`).join('')}
-    ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(506 944) rotate(-90)">Garderoben</text>' : ''}`;
+    ${floor === 'eg' ? '<line class="plan-divider" x1="538" y1="710" x2="538" y2="1114"/><text class="plan-landmark" transform="translate(506 944) rotate(-90)">Garderoben</text>' : ''}`;
 }
 
 function chevrons([a,b]: Point[]) {
