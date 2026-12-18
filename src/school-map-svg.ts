@@ -176,7 +176,7 @@ export function drawMap(floor: Floor, steps: GuideStep[], stepNumber: number, as
         </g>`;
       }).join('')}
       ${start?.floor === level && start.id !== target?.id ? `<g class="plan-here" transform="translate(${start.point.join(' ')})">
-        <circle class="plan-start-halo" r="13"/><circle class="plan-start" r="7.5"/></g>` : ''}
+        <circle class="plan-start-halo" r="22"/><circle class="plan-start" r="12"/></g>` : ''}
       ${target?.floor === level ? `<g class="plan-destination" transform="translate(${target.point.join(' ')})">
         <path d="M0 2C-2-2-7-5-7-10a7 7 0 0 1 14 0C7-5 2-2 0 2Z"/><circle cy="-10" r="2.4"/></g>` : ''}
     </g>`).join('')}
