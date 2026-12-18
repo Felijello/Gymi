@@ -50,9 +50,9 @@ column('eg', zone.west, 123, 43, 185, [
 column('eg', zone.west, 204, 61, 185, [[55,177,'10.02','','Chemiesaal']]);
 column('eg', zone.west, 204, 43, 185, [
   [177,213,'10.03'],[213,243,'10.04'],[258,333,'10.05','2F'],[559,585,'10.11'],[585,611,'10.12'],
-  [617,652,'10.13','','Schularzt'],[652,678,'10.14','','Sprechzimmer'],[678,704,'10.15','','Kopierzimmer'],[704,742,'10.16'],
+  [617,652,'10.13','','Schularzt'],[652,678,'10.14','','Sprechzimmer'],[678,704,'10.15','','Kopierzimmer'],
 ]);
-numbered('eg','10.17',[123,748,124,59],[185,748],[185,748],zone.west,'','Konferenzzimmer für Außenstehende');
+numbered('eg','10.17',[123,700,124,107],[185,748],[185,748],zone.west,'','Konferenzzimmer für Außenstehende');
 rooms[rooms.length - 1].aliases = ['Konferenzraum', 'Konferenzzimmer'];
 column('eg', zone.north, 597, 45, 660, [
   [120,208,'20.09','5D'],[208,275,'20.08','7A'],[275,352,'20.07','7B'],[352,452,'20.06','6D'],
