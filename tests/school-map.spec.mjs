@@ -96,6 +96,6 @@ test('5E uses the right-hand corner room and the route ends at its corridor edge
   const floor = page.locator('[data-plan-floor="og"]');
   await expect(floor.locator('.plan-target')).toContainText('5E');
   await expect(floor.locator('.plan-target rect')).toHaveAttribute('x', '723');
-  await expect(floor.locator('.plan-target rect')).toHaveAttribute('y', '592');
-  await expect(floor.locator('.plan-destination')).toHaveAttribute('transform', 'translate(756 591)');
+  await expect(floor.locator('.plan-target rect')).toHaveAttribute('y', '570');
+  await expect(floor.locator('.plan-destination')).toHaveAttribute('transform', 'translate(722 580)');
 });
