@@ -212,7 +212,7 @@
   .school-page .frame { width:calc(100% - 24px); }
   .school-page .school-main { padding-top:17px; }
   .school-head { margin:0 2px 13px; }
-  .school-head h1 { font-size:2.55rem; }
+  .school-head h1 { font-size:2.95rem; font-weight:900; }
   .school-head p { font-size:.8rem; }
   .school-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:10px; }
   .has-route { grid-template-areas:"planner" "map" "guide"; }
