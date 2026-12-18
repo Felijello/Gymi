@@ -212,7 +212,7 @@ function showSchoolMap(req: Request, res: Response) {
           </nav>
         </div>
         <div class="school-map-stage" tabindex="-1">
-          ${drawMap(floor, steps, step, assignments, hasRoute || qr ? start : undefined, hasRoute ? target : undefined)}
+          ${drawMap(floor, steps, step, assignments, start, hasRoute ? target : undefined)}
         </div>
         <div class="school-map-tools"${hasRoute ? '' : ' data-overview-tools hidden'}>
           ${hasRoute ? `<div class="school-map-key"><span><i class="key-start"></i> Start</span><span><i class="key-route"></i> Weg</span><span><i class="key-end"></i> Ziel</span></div>
