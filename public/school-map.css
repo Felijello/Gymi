@@ -297,6 +297,8 @@
     display:flex !important; position:absolute; top:0; left:0; right:0; z-index:2; background:white;
   }
   .school-page .school-home .school-map-disclosure .school-map-tools { display:flex !important; position:absolute; right:12px; bottom:calc(46vh + 12px); z-index:2; }
+  .school-page .school-home .school-map-disclosure .school-map-title strong { visibility:hidden; position:relative; }
+  .school-page .school-home .school-map-disclosure .school-map-title strong::before { content:"Raumplan"; visibility:visible; position:absolute; left:0; top:0; }
   .school-page .school-home .school-planner {
     position:fixed; left:0; right:0; bottom:0; z-index:10; max-height:46vh; overflow-y:auto;
     border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18); padding-top:22px;
