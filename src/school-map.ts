@@ -203,7 +203,9 @@ function showSchoolMap(req: Request, res: Response) {
             `<span class="school-plan-preview" data-preview-floor="${level}">${drawPlanPreview(level)}<span>${floors[level].name}</span></span>`).join('')}</span>
         </summary>`}
         <div class="school-map-head">
-          <div class="school-map-title"><strong data-map-floor-name>${floors[floor].name}</strong></div>
+          <div class="school-map-title"><strong data-map-floor-name>${floors[floor].name}</strong>
+            ${eventHome ? `<div class="school-event-line school-event-line-compact"><strong>Elternsprechtag</strong><span>Mo., 21. Dezember · 16–20 Uhr</span></div>` : ''}
+          </div>
           <nav class="school-floor-switch" aria-label="Stockwerk">
             ${(['eg','og'] as const).map(level => `<a href="${routeUrl(start, target, step, level, event)}"
               data-floor="${level}" title="${floors[level].name}" aria-label="${floors[level].short} – ${floors[level].name}" aria-current="${floor === level}">${floors[level].short}</a>`).join('')}
