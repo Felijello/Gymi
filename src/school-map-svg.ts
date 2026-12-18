@@ -49,7 +49,7 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', 'WC-TURNSAAL-UNTEN', 'WC', [870,926,61,52], ['WC']],
   ['og', 'WC-RECHTS-OG', 'WC', [724,494,66,58], ['WC']],
   ['og', 'WC-HERREN-OG', 'WC', [566,650,64,28], ['WC']],
-  ['og', 'WC-DAMEN-OG', 'WC', [592,678,38,46], ['WC']],
+  ['og', 'WC-DAMEN-OG', 'WC', [592,678,38,52], ['WC']],
   ['og', 'WC-BARRIEREFREI-OG', 'WC', [566,714,26,16], ['WC']],
   // Rooms drawn without a label on the door plan.
   ['eg', 'INSEL-1', '', [255,590,20,21], []],
@@ -85,7 +85,7 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', 'SCHULWART-3', '', [566,1117,64,83], []],
   ['og', 'NEBEN-OG-1', '', [255,587,66,20], []],
   ['og', 'NEBEN-OG-2', '', [255,680,66,42], []],
-  ['og', 'NEBEN-OG-3', '', [255,732,19,25], []],
+  ['og', 'NEBEN-OG-3', '', [255,722,66,36], []],
   ['eg', 'NEBEN-SPEISESAAL-1', '', [630,882,60,55], []],
   ['eg', 'NEBEN-SPEISESAAL-2', '', [657,937,33,52], []],
   ['eg', 'NEBEN-SPEISESAAL-3', '', [630,937,27,17], []],
