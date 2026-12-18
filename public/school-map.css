@@ -14,7 +14,7 @@
 .school-page .school-main { padding-top: clamp(24px, 5vw, 55px); padding-bottom: 36px; }
 .school-head { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-bottom:22px; }
 .school-head p { margin: 0 0 3px; color: var(--school-soft); font-size: .88rem; font-weight:650; }
-.school-head h1 { font-size: clamp(2.2rem,4.7vw,3.8rem); margin:0; letter-spacing:-.055em; line-height:1.04; }
+.school-head h1 { font-size: clamp(2.2rem,4.7vw,3.8rem); margin:0; letter-spacing:-.055em; line-height:1.04; font-weight:860; }
 .school-year { color:var(--school-soft); font-size:.8rem; font-weight:650; text-align:right; }
 .school-layout { display:grid; grid-template-columns: minmax(270px, .39fr) minmax(0, 1fr); grid-template-areas:"planner map" "guide map" ". map"; grid-template-rows:auto auto 1fr; gap:16px 21px; align-items:start; }
 .school-head-home, .school-home { max-width:620px; margin-inline:auto; }
