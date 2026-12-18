@@ -105,7 +105,7 @@ const landmarks: Room[] = [
   { id: 'turnsaal-knaben', name: 'Turnsaal Knaben', floor: 'eg', box: [931,859,153,256], point: [931,998], hall: [852,998], zone: zone.sport, classes: '', aliases: ['Turnsaal Buben', 'Sporthalle Knaben'] },
   { id: 'wc-trakt-2-eg', name: 'WC im Erdgeschoss', floor: 'eg', box: [724,494,66,58],
     point: [724,523], hall: [710,523], zone: 'Trakt 2', classes: '', aliases: ['WC', 'Klo', 'Toilette', 'Toiletten'] },
-  { id: 'bibliothek', name: 'Bibliothek', floor: 'og', box: [321,591,111,91], point: [376,591], hall: [376,571], zone: zone.library, classes: '', aliases: ['Bücherei'] },
+  { id: 'bibliothek', name: 'Bibliothek', floor: 'og', box: [255,591,177,91], point: [376,591], hall: [376,571], zone: zone.library, classes: '', aliases: ['Bücherei'] },
 ];
 const libraryClass: Room = { id: 'raum-bibliothek-nebenraum', name: 'Raum neben der Bibliothek', floor: 'og',
   box: [432,591,44,41], point: [454,591], hall: [454,571], zone: zone.library, classes: '5A' };
