@@ -183,9 +183,7 @@ function showSchoolMap(req: Request, res: Response) {
             `<option value="${h(option.label)}">${h(option.info)}</option>`).join('')}</datalist>
           ${textResults}${facilityResult}
           ${problem ? `<p class="school-error" role="alert">${problem}</p>` : ''}
-          ${eventHome ? `<p class="school-event-help">${entries.length
-            ? 'Geben Sie einen Namen, ein Lehrerkürzel, eine Klasse oder einen Raum ein.'
-            : 'Geben Sie den Gesprächsraum aus der Schulmitteilung ein.'}</p>
+          ${eventHome ? `${entries.length ? '' : '<p class="school-event-help">Geben Sie den Gesprächsraum aus der Schulmitteilung ein.</p>'}
           <div class="school-event-result" data-teacher-result role="status" hidden></div>
           ${entries.length ? `<noscript><a href="${h(parentEveningUrl(start))}">Lehrkräfte und Räume ansehen</a></noscript>` : ''}` : ''}
           <button type="submit" class="school-primary"><span>${symbol('route')} Route anzeigen</span>${arrow}</button>
