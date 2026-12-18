@@ -45,6 +45,8 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', 'WC-MITTE-EG', 'WC', [502,578,42,42], ['WC']],
   ['og', 'WC-NORD-OG', 'WC', [678,398,53,46], ['WC']],
   ['og', 'WC-MITTE-OG', 'WC', [502,557,42,46], ['WC']],
+  // Unlabeled room cluster between the west corridor and the Aula, visible on the door plan but unnumbered.
+  ['eg', 'INSEL-EG', 'Nebenraum', [250,380,75,90], ['Nebenraum']],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
   ([floor, number, name, box, labelLines]): MapRoom => {
