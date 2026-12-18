@@ -130,6 +130,6 @@ export const connectors = [
 ] as const;
 
 export const facilities: Record<Floor, [string, Point][]> = {
-  eg: [['Aufzug', [520,517]], ['WC', [910,430]], ['WC', [522,602]]],
-  og: [['Aufzug', [520,517]], ['WC', [705,421]], ['WC', [523,581]]],
+  eg: [['Aufzug', [520,517]]],
+  og: [['Aufzug', [520,517]]],
 };

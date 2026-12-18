@@ -1,4 +1,4 @@
-import { connectors, facilities, floors, locations, type Floor, type Point, type Room } from './school-plan.js';
+import { facilities, floors, locations, type Floor, type Point, type Room } from './school-plan.js';
 import { classAt, type Assignments } from './school-rooms.js';
 import type { GuideStep } from './school-routing.js';
 import { h } from './views.js';
@@ -32,6 +32,19 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', '60.14', 'Garderobe Knaben', [887,807,27,34], ['Garderobe', 'Knaben']],
   ['eg', '60.16', 'Außengeräte', [887,865,27,56], ['Außen-', 'geräte']],
   ['og', '41.10', 'Textiles Werken Sammlung', [678,452,53,22], ['Textiles Werken', 'Sammlung']],
+  // Stairwells and WCs, drawn as ordinary rooms instead of floating icons, matched to the door plan.
+  ['eg', 'T-AULA-EG', 'Treppe', [398,452,44,48], ['Treppe']],
+  ['og', 'T-AULA-OG', 'Treppe', [398,452,44,48], ['Treppe']],
+  ['eg', 'T-LINKS-EG', 'Treppe', [141,401,44,48], ['Treppe']],
+  ['og', 'T-LINKS-OG', 'Treppe', [141,401,44,48], ['Treppe']],
+  ['eg', 'T-RECHTS-EG', 'Treppe', [678,306,53,46], ['Treppe']],
+  ['og', 'T-RECHTS-OG', 'Treppe', [678,306,53,46], ['Treppe']],
+  ['eg', 'T-MITTE-EG', 'Treppe', [460,779,42,44], ['Treppe']],
+  ['og', 'T-MITTE-OG', 'Treppe', [460,779,42,44], ['Treppe']],
+  ['eg', 'WC-TURNSAAL', 'WC', [884,403,52,46], ['WC']],
+  ['eg', 'WC-MITTE-EG', 'WC', [502,578,42,42], ['WC']],
+  ['og', 'WC-NORD-OG', 'WC', [678,398,53,46], ['WC']],
+  ['og', 'WC-MITTE-OG', 'WC', [502,557,42,46], ['WC']],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
   ([floor, number, name, box, labelLines]): MapRoom => {
@@ -118,7 +131,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
       const sign = room.mapOnly ? room.labelLines : room.number && !classes ? verifiedDoorLabels[room.number] : undefined;
       const signSize = sign ? Math.min(9, (w - 5) / (Math.max(room.number!.length, ...sign.map(line => line.length)) * .64),
         (height - 5) / (sign.length + 1)) : 0;
-      const signLines = sign && [...sign, room.number!];
+      const signLines = sign && (/^\d/.test(room.number!) ? [...sign, room.number!] : sign);
       return `<g class="plan-room ${kind}${selected}${context}"${sign ? ` data-${room.mapOnly ? 'map-only-room' : 'door-sign'}="${h(room.number!)}"` : ''}>
         ${sign ? `<title>${h(room.number!)} · ${h(room.mapOnly ? room.name : sign.join(' ').replace('Techn.', 'Technisches'))}</title>` : ''}
         <rect ${roomBox(box)}/>
@@ -132,10 +145,6 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
       `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}"${name === 'Eingang' ? ` transform="translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})"` : ''}>${name}</text>`).join('')}
     ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(443 713) rotate(-90)">Garderoben</text>' : ''}
-    ${connectors.map(stair => {
-      const [x,y] = stair.symbol;
-      return `<g class="plan-facility" transform="translate(${x} ${y})"><rect x="-12" y="-10" width="24" height="20" rx="4"/><path d="M-7 5h4V2h4v-3h4v-4h3"/></g>`;
-    }).join('')}
     ${facilities[floor].map(([label, [x,y]]) => `<g class="plan-facility"><rect x="${x-16}" y="${y-8}" width="32" height="16" rx="3"/><text x="${x}" y="${y+3}">${label}</text></g>`).join('')}`;
 }
 
