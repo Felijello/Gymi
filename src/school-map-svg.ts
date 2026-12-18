@@ -142,7 +142,7 @@ export function routeView(floor: Floor, steps: GuideStep[], start?: Room, target
 
 const linePoints = (points: Point[]) => points.map(point => point.join(',')).join(' ');
 const landmarks: Record<Floor, [number, number, string][]> = {
-  eg: [[440,645,'Aula'], [400,788,'Eingang'], [1008,808,'Turnsäle']],
+  eg: [[398,625,'Aula'], [400,788,'Eingang'], [1008,808,'Turnsäle']],
   og: [[376,640,'Bibliothek']],
 };
 const shortNames: Record<string, string> = {
