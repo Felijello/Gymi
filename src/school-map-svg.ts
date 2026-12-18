@@ -26,7 +26,7 @@ const roomBox = ([x, y, width, height]: NonNullable<Room['box']>) =>
 type MapRoom = Room & { mapOnly?: true; labelLines?: readonly string[] };
 type MapRoomSpec = readonly [Floor, string, string, NonNullable<Room['box']>, (readonly string[])?];
 const annexSpecs: readonly MapRoomSpec[] = [
-  ['eg', '60.08', 'Geräte', [870,750,61,58]],
+  ['eg', '60.08', 'Geräte', [888,758,43,50]],
   ['eg', '60.09', 'Lager', [931,758,153,50]],
   ['eg', '60.10', 'Lager', [931,808,153,51]],
   ['eg', '60.14', 'Garderobe Knaben', [870,1018,61,28], ['Garderobe', 'Knaben']],
@@ -66,7 +66,11 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', 'NEBEN-WC-2', '', [602,655,28,16], []],
   ['eg', 'NEBEN-WC-3', '', [566,671,31,13], []],
   ['eg', 'NEBEN-WC-4', '', [597,671,33,13], []],
-  ['eg', 'TURNSAAL-NEBEN', '', [870,808,61,51], []],
+  ['eg', 'TURNSAAL-NEBEN-1', '', [870,535,61,43], []],
+  ['eg', 'TURNSAAL-NEBEN-2', '', [870,698,61,60], []],
+  ['eg', 'TURNSAAL-NEBEN-3', '', [870,758,18,50], []],
+  ['eg', 'TURNSAAL-NEBEN-4', '', [870,808,18,51], []],
+  ['eg', 'TURNSAAL-NEBEN-5', '', [888,808,43,51], []],
   ['eg', 'SCHULWART-1', '', [566,1018,64,36], []],
   ['eg', 'SCHULWART-2', '', [566,1090,64,27], []],
   ['eg', 'SCHULWART-3', '', [566,1117,64,83], []],
