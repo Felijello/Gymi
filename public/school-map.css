@@ -117,7 +117,7 @@
   background:#edf2ef; border-block:1px solid #dfe9e2;
 }
 .school-map-disclosure .school-map-stage { height:clamp(352px, 58svh, 580px); }
-.school-svg { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
+.school-svg { display:block; width:100%; height:100%; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .school-svg.dragging { cursor:grabbing; }
 .plan-hide { display:none; }
 .plan-shell { fill:#fcfdfc; fill-rule:evenodd; stroke:#8ba299; stroke-width:1.2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
