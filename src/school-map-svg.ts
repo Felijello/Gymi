@@ -1,11 +1,11 @@
-import { facilities, floors, locations, type Floor, type Point, type Room } from './school-plan.js';
+import { floors, locations, type Floor, type Point, type Room } from './school-plan.js';
 import { classAt, type Assignments } from './school-rooms.js';
 import type { GuideStep } from './school-routing.js';
 import { h } from './views.js';
 
 export const overviews = {
-  eg: [76, 26, 985, 1024],
-  og: [76, 26, 772, 1024],
+  eg: [104, 71, 1010, 1159],
+  og: [104, 71, 716, 1159],
 } satisfies Record<Floor, number[]>;
 const bounds = (points: Point[], padding: number, minWidth: number, minHeight: number) => {
   const x = points.map(p => p[0]);
@@ -26,27 +26,50 @@ const roomBox = ([x, y, width, height]: NonNullable<Room['box']>) =>
 type MapRoom = Room & { mapOnly?: true; labelLines?: readonly string[] };
 type MapRoomSpec = readonly [Floor, string, string, NonNullable<Room['box']>, (readonly string[])?];
 const annexSpecs: readonly MapRoomSpec[] = [
-  ['eg', '60.08', 'Geräte', [887,583,27,55]],
-  ['eg', '60.09', 'Lager', [887,638,27,37]],
-  ['eg', '60.10', 'Lager', [887,675,27,38]],
-  ['eg', '60.14', 'Garderobe Knaben', [887,807,27,34], ['Garderobe', 'Knaben']],
-  ['eg', '60.16', 'Außengeräte', [887,865,27,56], ['Außen-', 'geräte']],
-  ['og', '41.10', 'Textiles Werken Sammlung', [678,452,53,22], ['Textiles Werken', 'Sammlung']],
-  // Stairwells and WCs, drawn as ordinary rooms instead of floating icons, matched to the door plan.
-  ['eg', 'T-AULA-EG', 'Treppe', [398,452,44,48], ['Treppe']],
-  ['og', 'T-AULA-OG', 'Treppe', [398,452,44,48], ['Treppe']],
-  ['eg', 'T-LINKS-EG', 'Treppe', [141,401,44,48], ['Treppe']],
-  ['og', 'T-LINKS-OG', 'Treppe', [141,401,44,48], ['Treppe']],
-  ['eg', 'T-RECHTS-EG', 'Treppe', [678,306,53,46], ['Treppe']],
-  ['og', 'T-RECHTS-OG', 'Treppe', [678,306,53,46], ['Treppe']],
-  ['eg', 'T-MITTE-EG', 'Treppe', [460,779,42,44], ['Treppe']],
-  ['og', 'T-MITTE-OG', 'Treppe', [460,779,42,44], ['Treppe']],
-  ['eg', 'WC-TURNSAAL', 'WC', [884,403,52,46], ['WC']],
-  ['eg', 'WC-MITTE-EG', 'WC', [502,578,42,42], ['WC']],
-  ['og', 'WC-NORD-OG', 'WC', [678,398,53,46], ['WC']],
-  ['og', 'WC-MITTE-OG', 'WC', [502,557,42,46], ['WC']],
-  // Unlabeled room cluster between the west corridor and the Aula, visible on the door plan but unnumbered.
-  ['eg', 'INSEL-EG', 'Nebenraum', [250,380,75,90], ['Nebenraum']],
+  ['eg', '60.08', 'Geräte', [870,750,61,58]],
+  ['eg', '60.09', 'Lager', [931,758,153,50]],
+  ['eg', '60.10', 'Lager', [931,808,153,51]],
+  ['eg', '60.14', 'Garderobe Knaben', [870,1018,61,28], ['Garderobe', 'Knaben']],
+  ['eg', '60.16', 'Außengeräte', [893,1046,38,69], ['Außen-', 'geräte']],
+  ['og', '41.10', 'Textiles Werken Sammlung', [724,552,66,17], ['Textiles Werken', 'Sammlung']],
+  ['eg', 'T-AULA-EG', 'Treppe', [476,594,53,64], ['Treppe']],
+  ['og', 'T-AULA-OG', 'Treppe', [476,594,53,64], ['Treppe']],
+  ['eg', 'T-LINKS-EG', 'Treppe', [255,498,66,54], ['Treppe']],
+  ['og', 'T-LINKS-OG', 'Treppe', [255,498,66,54], ['Treppe']],
+  ['eg', 'T-RECHTS-EG', 'Treppe', [724,390,66,54], ['Treppe']],
+  ['og', 'T-RECHTS-OG', 'Treppe', [724,390,66,54], ['Treppe']],
+  ['eg', 'T-MITTE-EG', 'Treppe', [566,937,64,52], ['Treppe']],
+  ['og', 'T-MITTE-OG', 'Treppe', [566,937,64,52], ['Treppe']],
+  ['eg', 'LIFT-EG', 'Aufzug', [566,592,24,26], ['Aufzug']],
+  ['og', 'LIFT-OG', 'Aufzug', [566,592,24,26], ['Aufzug']],
+  ['eg', 'WINDFANG', 'Windfang', [321,682,155,48], ['Windfang']],
+  ['eg', 'WC-BARRIEREFREI-EG', 'WC', [566,718,27,16], ['WC']],
+  ['eg', 'WC-SPEISESAAL', 'WC', [630,954,27,35], ['WC']],
+  ['eg', 'WC-TURNSAAL-OBEN', 'WC', [870,495,61,40], ['WC']],
+  ['eg', 'WC-TURNSAAL-UNTEN', 'WC', [870,926,61,52], ['WC']],
+  ['og', 'WC-RECHTS-OG', 'WC', [724,494,66,58], ['WC']],
+  ['og', 'WC-HERREN-OG', 'WC', [566,650,64,28], ['WC']],
+  ['og', 'WC-DAMEN-OG', 'WC', [592,678,38,46], ['WC']],
+  ['og', 'WC-BARRIEREFREI-OG', 'WC', [566,714,26,16], ['WC']],
+  // Rooms drawn without a label on the door plan.
+  ['eg', 'INSEL-1', '', [255,590,20,21], []],
+  ['eg', 'INSEL-2', '', [275,590,19,21], []],
+  ['eg', 'INSEL-3', '', [294,590,27,21], []],
+  ['eg', 'INSEL-4', '', [255,611,39,29], []],
+  ['eg', 'INSEL-5', '', [294,611,27,29], []],
+  ['eg', 'INSEL-6', '', [255,640,46,18], []],
+  ['eg', 'INSEL-7', '', [301,640,20,18], []],
+  ['eg', 'LIFT-NEBEN-EG', '', [590,592,40,42], []],
+  ['og', 'LIFT-NEBEN-OG', '', [590,592,40,42], []],
+  ['eg', 'NEBEN-WC-1', '', [566,655,33,30], []],
+  ['eg', 'NEBEN-WC-2', '', [599,655,31,30], []],
+  ['eg', 'TURNSAAL-NEBEN', '', [870,808,61,51], []],
+  ['eg', 'SCHULWART-1', '', [566,1018,64,36], []],
+  ['eg', 'SCHULWART-2', '', [566,1090,64,27], []],
+  ['eg', 'SCHULWART-3', '', [566,1117,64,83], []],
+  ['og', 'NEBEN-OG-1', '', [255,587,66,20], []],
+  ['og', 'NEBEN-OG-2', '', [255,680,66,42], []],
+  ['og', 'NEBEN-OG-3', '', [255,732,19,25], []],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
   ([floor, number, name, box, labelLines]): MapRoom => {
@@ -96,8 +119,8 @@ export function routeView(floor: Floor, steps: GuideStep[], start?: Room, target
 
 const linePoints = (points: Point[]) => points.map(point => point.join(',')).join(' ');
 const landmarks: Record<Floor, [number, number, string][]> = {
-  eg: [[303,527,'Aula'], [340,616,'Eingang'], [971,675,'Turnsäle']],
-  og: [[328,532,'Bibliothek']],
+  eg: [[440,645,'Aula'], [400,788,'Eingang'], [1008,808,'Turnsäle']],
+  og: [[376,640,'Bibliothek']],
 };
 const shortNames: Record<string, string> = {
   'WC im Erdgeschoss': 'WC', 'Raum neben der Bibliothek': '', 'Turnsaal Mädchen': 'Turnsaal', 'Turnsaal Knaben': 'Turnsaal',
@@ -146,8 +169,7 @@ function floorDrawing(floor: Floor, assignments: Assignments, steps: GuideStep[]
     }).join('')}
     ${landmarks[floor].filter(([, ,name]) => !librarySelected || name !== 'Bibliothek').map(([x,y,name]) =>
       `<text class="plan-overview-label${name === 'Bibliothek' || name === 'Turnsäle' ? ' plan-overview-only' : ''}" x="${x}" y="${y}"${name === 'Eingang' ? ` transform="translate(${x} ${y}) scale(1.5) translate(${-x} ${-y})"` : ''}>${name}</text>`).join('')}
-    ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(443 713) rotate(-90)">Garderoben</text>' : ''}
-    ${facilities[floor].map(([label, [x,y]]) => `<g class="plan-facility"><rect x="${x-16}" y="${y-8}" width="32" height="16" rx="3"/><text x="${x}" y="${y+3}">${label}</text></g>`).join('')}`;
+    ${floor === 'eg' ? '<text class="plan-landmark" transform="translate(506 944) rotate(-90)">Garderoben</text>' : ''}`;
 }
 
 function chevrons([a,b]: Point[]) {

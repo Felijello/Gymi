@@ -1,4 +1,4 @@
-import { connectors, floors, halls, locations, type Floor, type Point, type Room } from './school-plan.js';
+import { connectors, corridors, floors, halls, locations, type Floor, type Point, type Room } from './school-plan.js';
 
 type Connector = typeof connectors[number];
 interface Node {
@@ -104,14 +104,14 @@ function simplify(points: Point[]) {
 function hallDescription(floor: Floor, from: Point, to: Point) {
   if (from[0] === to[0]) {
     const corridor = from[0];
-    if (corridor === 876 && floor === 'eg') return 'Folgen Sie dem Gang vor den Turnsälen.';
-    if (corridor === 660) return 'Folgen Sie dem Gang im rechten Klassentrakt.';
-    if (corridor === 185) return 'Folgen Sie dem Gang im linken Trakt.';
-    if (corridor === 482) return 'Folgen Sie dem Gang im Mitteltrakt.';
-    if (corridor === 340 && floor === 'eg') return 'Gehen Sie durch die Aula.';
+    if (corridor === corridors.gym && floor === 'eg') return 'Folgen Sie dem Gang vor den Turnsälen.';
+    if (corridor === corridors.right) return 'Folgen Sie dem Gang im rechten Klassentrakt.';
+    if (corridor === corridors.west) return 'Folgen Sie dem Gang im linken Trakt.';
+    if (corridor === corridors.middle) return 'Folgen Sie dem Gang im Mitteltrakt.';
+    if (corridor === corridors.aula && floor === 'eg') return 'Gehen Sie durch die Aula.';
   }
-  if (from[1] === to[1] && from[1] === 476) return 'Folgen Sie dem Verbindungsgang zwischen den Trakten.';
-  if (from[1] === to[1] && from[1] === 801 && floor === 'eg') return 'Folgen Sie dem Gang am Speisesaal.';
+  if (from[1] === to[1] && from[1] === corridors.main) return 'Folgen Sie dem Verbindungsgang zwischen den Trakten.';
+  if (from[1] === to[1] && from[1] === corridors.dining && floor === 'eg') return 'Folgen Sie dem Gang am Speisesaal.';
   return 'Gehen Sie bis zur nächsten Markierung.';
 }
 

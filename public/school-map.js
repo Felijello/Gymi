@@ -187,7 +187,7 @@ if (layout) {
     const [x, y, w, h] = view;
     const centerX = x + w / 2 - (after[0] - before[0]) / rect.width * w;
     const centerY = y + h / 2 - (after[1] - before[1]) / rect.height * h;
-    moveMap([Math.max(45, Math.min(1080, centerX)) - w / 2, Math.max(20, Math.min(1050, centerY)) - h / 2, w, h]);
+    moveMap([Math.max(80, Math.min(1110, centerX)) - w / 2, Math.max(60, Math.min(1230, centerY)) - h / 2, w, h]);
   });
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     svg.addEventListener(event, e => {
