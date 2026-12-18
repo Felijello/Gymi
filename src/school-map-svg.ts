@@ -70,7 +70,7 @@ export function drawPlanPreview(floor: Floor) {
 }
 
 export function routeView(floor: Floor, steps: GuideStep[], start?: Room, target?: Room, step?: GuideStep, initial = false) {
-  if (!steps.length) return start?.floor === floor ? bounds([start.point], 160, 480, 480) : overviews[floor];
+  if (!steps.length) return start?.floor === floor ? bounds([start.point], 192, 576, 576) : overviews[floor];
   if (step?.room) return bounds(roomPoints(step.room), 35, 155, 155);
   const points = (step && !initial ? step.points : steps.filter(item => item.floor === floor).flatMap(item =>
     item.kind === 'stairs' ? item.points.slice(0, 1) : item.points)).slice();
