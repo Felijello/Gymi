@@ -70,6 +70,12 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['og', 'NEBEN-OG-1', '', [255,587,66,20], []],
   ['og', 'NEBEN-OG-2', '', [255,680,66,42], []],
   ['og', 'NEBEN-OG-3', '', [255,732,19,25], []],
+  ['eg', 'NEBEN-SPEISESAAL-1', '', [630,882,60,55], []],
+  ['eg', 'NEBEN-SPEISESAAL-2', '', [657,937,33,52], []],
+  ['eg', 'NEBEN-SPEISESAAL-3', '', [630,937,27,17], []],
+  ['eg', 'NISCHE-WEST-EG', '', [255,314,66,27], []],
+  ['og', 'NISCHE-WEST-OG', '', [255,309,66,28], []],
+  ['og', 'GALERIE-OG', '', [321,682,151,48], []],
 ];
 const mapRooms: readonly MapRoom[] = [...locations, ...annexSpecs.map(
   ([floor, number, name, box, labelLines]): MapRoom => {
