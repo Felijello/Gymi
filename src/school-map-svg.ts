@@ -73,6 +73,7 @@ const annexSpecs: readonly MapRoomSpec[] = [
   ['eg', 'NEBEN-SPEISESAAL-1', '', [630,882,60,55], []],
   ['eg', 'NEBEN-SPEISESAAL-2', '', [657,937,33,52], []],
   ['eg', 'NEBEN-SPEISESAAL-3', '', [630,937,27,17], []],
+  ['eg', 'NEBEN-TREPPE-MITTE', '', [566,912,64,25], []],
   ['eg', 'NISCHE-WEST-EG', '', [255,314,66,27], []],
   ['og', 'NISCHE-WEST-OG', '', [255,309,66,28], []],
   ['og', 'GALERIE-OG', '', [321,682,151,48], []],
