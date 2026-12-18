@@ -301,11 +301,7 @@
   .school-page .school-home .school-map-disclosure .school-map-title strong::before { content:"Raumplan"; visibility:visible; position:absolute; left:0; top:0; }
   .school-page .school-home .school-planner {
     position:fixed; left:0; right:0; bottom:0; z-index:10; max-height:46vh; overflow-y:auto;
-    border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18); padding-top:22px;
-  }
-  .school-page .school-home .school-planner::before {
-    content:""; position:absolute; top:9px; left:50%; transform:translateX(-50%);
-    width:36px; height:4px; border-radius:3px; background:#d7ded9;
+    border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18);
   }
   body:has(.school-page .school-home) { overflow:hidden; height:100dvh; }
 }
