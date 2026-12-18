@@ -209,8 +209,6 @@
 @media (max-width:760px) {
   .school-page .site-header { display:none; }
   .school-page .site-footer .frame > span { display:none; }
-  .school-page:has(.has-route) .site-footer { padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px)); }
-  .has-route .school-guide-controls { position:fixed; z-index:20; inset:auto 0 0; padding:8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background:#fff; border-top:1px solid var(--school-line); }
   .school-page .frame { width:calc(100% - 24px); }
   .school-page .school-main { padding-top:17px; }
   .school-head { margin:0 2px 13px; }
@@ -316,5 +314,29 @@
     position:fixed; left:0; right:0; bottom:0; z-index:10; max-height:46vh; overflow-y:auto;
     border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18);
   }
-  html:has(.school-home), body:has(.school-home) { overflow:hidden; height:100%; max-height:100dvh; }
+  html:has(.school-layout), body:has(.school-layout) { overflow:hidden; height:100%; max-height:100dvh; }
+
+  /* Same fullscreen-map + bottom-sheet treatment while a route is shown. */
+  .school-page .has-route .school-map {
+    position:fixed; inset:0; z-index:1;
+    height:100dvh; width:100%; margin:0; border:0; border-radius:0; box-shadow:none;
+  }
+  .school-page .has-route .school-map-stage { position:absolute !important; inset:0 !important; height:auto !important; }
+  .school-page .has-route .school-map-head {
+    display:flex !important; position:absolute; top:0; left:0; right:0; z-index:2; background:white;
+  }
+  .school-page .has-route .school-planner {
+    position:absolute; top:73px; left:12px; right:12px; z-index:2;
+    background:white; border-radius:14px; box-shadow:0 6px 18px rgba(20,40,30,.15); padding:10px 14px;
+  }
+  .school-page .has-route .school-map-tools {
+    position:absolute; top:140px; right:12px; z-index:2; justify-content:flex-end;
+    background:white; border-radius:14px; box-shadow:0 6px 18px rgba(20,40,30,.15); padding:8px;
+  }
+  .school-page .has-route .school-guide {
+    position:fixed; left:0; right:0; bottom:0; z-index:10; max-height:46vh; overflow-y:auto;
+    border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18);
+    padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .school-page .has-route .school-guide-controls { position:static; padding:0; background:none; border:0; }
 }
