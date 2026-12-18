@@ -283,3 +283,27 @@
 /* Explicitly hide collapsed start controls on mobile WebKit. */
 .school-qr-origin:not([open]) > :not(summary) { display:none !important; }
 .school-choices { overscroll-behavior:contain; }
+
+/* Apple-Maps-style layout on mobile: fullscreen map behind a bottom search sheet. */
+@media (max-width:760px) {
+  .school-page .school-head-home { display:none; }
+  .school-page .school-home .school-map-disclosure {
+    position:fixed; inset:0; z-index:1;
+    height:100dvh; width:100%; margin:0; border:0; border-radius:0; box-shadow:none;
+  }
+  .school-page .school-home .school-map-disclosure > summary { display:none; }
+  .school-page .school-home .school-map-disclosure .school-map-stage { position:absolute !important; inset:0 !important; height:auto !important; }
+  .school-page .school-home .school-map-disclosure .school-map-head {
+    display:flex !important; position:absolute; top:0; left:0; right:0; z-index:2; background:white;
+  }
+  .school-page .school-home .school-map-disclosure .school-map-tools { display:flex !important; position:absolute; right:12px; bottom:calc(46vh + 12px); z-index:2; }
+  .school-page .school-home .school-planner {
+    position:fixed; left:0; right:0; bottom:0; z-index:10; max-height:46vh; overflow-y:auto;
+    border:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 28px rgba(20,40,30,.18); padding-top:22px;
+  }
+  .school-page .school-home .school-planner::before {
+    content:""; position:absolute; top:9px; left:50%; transform:translateX(-50%);
+    width:36px; height:4px; border-radius:3px; background:#d7ded9;
+  }
+  body:has(.school-page .school-home) { overflow:hidden; height:100dvh; }
+}
