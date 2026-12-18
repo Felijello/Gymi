@@ -195,7 +195,10 @@ if (layout) {
       if (!pointers.size) svg.classList.remove('dragging');
     });
   }
-  if (disclosure && !disclosure.open && layout.classList.contains('school-home') && window.matchMedia('(max-width: 760px)').matches) disclosure.open = true;
+  if (disclosure && !disclosure.open && layout.classList.contains('school-home') && window.matchMedia('(max-width: 760px)').matches) {
+    disclosure.open = true;
+    setTimeout(() => focusMap(routeBox(), false), 0);
+  }
   focusMap(routeBox(), false);
   disclosure?.querySelector('summary').addEventListener('click', event => {
     const preview = event.target.closest('[data-preview-floor]');
