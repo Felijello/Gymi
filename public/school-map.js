@@ -208,6 +208,12 @@ if (layout) {
     if (disclosure.open) focusMap(data.all[floor], false);
   });
   new window.ResizeObserver(() => focusMap(camera, false)).observe(stage);
+  const sheet = layout.classList.contains('has-route') ? layout.querySelector('.school-guide') : layout.querySelector('.school-planner');
+  if (sheet) {
+    const updateSheetHeight = () => document.documentElement.style.setProperty('--sheet-height', sheet.getBoundingClientRect().height + 'px');
+    new window.ResizeObserver(updateSheetHeight).observe(sheet);
+    updateSheetHeight();
+  }
 
 
   function searchTokens(value) {
